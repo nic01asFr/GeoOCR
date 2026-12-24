@@ -448,9 +448,13 @@ def construire(C, L, RO, TC, CF, textes, R, version, titres=None, identites=None
     return G
 
 
-def documents(G, R):
+PREUVES_CORPUS = 5      # preuves gardees par lieu et document dans l'export d'un corpus
+
+
+def documents(G, R, toutes=False):
     """Regroupe par (document, entite) : role principal = le premier dans l'ordre declare ; preuves = mentions de ce role et du
-    meilleur statut ; confiance = min sur ces preuves."""
+    meilleur statut ; confiance = min sur ces preuves. toutes : un document lu seul garde toutes les mentions de ses lieux, quel que soit
+    leur role, sauf les exclues (mention rejetee, adresse d'editeur...) ; un corpus n'en garde que PREUVES_CORPUS."""
     ordre = {r: i for i, r in enumerate(R["roles_lieux"]["ordre"])}
     rang_statut = RANG_STATUT
     out = []
@@ -458,12 +462,13 @@ def documents(G, R):
         g = g.assign(_o=g.role_lieu.map(ordre).fillna(99), _s=g.statut.map(rang_statut).fillna(9)).sort_values(["_o", "_s", "passage", "debut"])
         best = g.iloc[0]
         retenues = g[(g.role_lieu == best.role_lieu) & (g.statut == best.statut)]
+        gardees = retenues.head(PREUVES_CORPUS) if not toutes else g[g.id.isin(retenues.id) | ((g.statut != "exclu") & (g.couche_carte != "exclue"))]
         libelle = best.englobant if best.decision_identite == "remplace" and best.englobant else best.motif
         out.append({"livrable_id": lid, "referentiel": ref, "code": code, "libelle": libelle, "communes": best.communes,
                     "lon": best.lon, "lat": best.lat, "source_identite": best.source_identite, "nature_englobant": best.nature_englobant,
                     "role_lieu": best.role_lieu, "couche_carte": best.couche_carte, "statut": best.statut,
                     "confiance": float(retenues.confiance.min()), "mentions": len(g), "mentions_role": len(retenues),
-                    "roles_vus": "|".join(sorted(set(g.role_lieu))), "preuves": "|".join(retenues.id.head(5)),
+                    "roles_vus": "|".join(sorted(set(g.role_lieu))), "preuves": "|".join(gardees.id),
                     "citation": best.citation, "ambigu": bool(best.ambigu), "facettes": best.facettes})
     D = pd.DataFrame(out, columns=["livrable_id", "referentiel", "code", "libelle", "communes", "lon", "lat", "source_identite",
                                    "nature_englobant", "role_lieu", "couche_carte", "statut", "confiance", "mentions",

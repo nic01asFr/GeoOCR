@@ -55,6 +55,11 @@ def base_corpus():
     return str(b)
 
 
+def toutes_les_mentions():
+    """L'export de l'espace garde-t-il chaque mention d'un lieu ("mentions": "toutes", document lu seul) ou quelques preuves ?"""
+    return config().get("mentions") == "toutes"
+
+
 def apprend():
     """L'espace apprend-il ses savoirs (mots et noms courants) sur son corpus ? Sinon il lit avec ceux de geomind."""
     return bool(config().get("apprend", True))

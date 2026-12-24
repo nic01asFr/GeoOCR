@@ -1842,7 +1842,7 @@ def c_geofacts(ctx):
     G = GF.construire(C, L, RO, TC, CF, _textes_passages(set(C.passage) | set(TRF.passage) | set(RTF.passage) | pas_nommes) | textes_codes,
                       ctx.regles["geofacts"], version, titres, identites=X, positions=positions,
                       meme_lieu_m=ctx.regles["convergence"]["meme_lieu_m"], transport=TRF, routes=RTF, nommes=nommes, codes=codes)
-    D = GF.documents(G, ctx.regles["geofacts"])
+    D = GF.documents(G, ctx.regles["geofacts"], toutes=ES.toutes_les_mentions())
     ecrire(ctx.id, G); ecrire(ctx.id, D, ".documents")
     return {"geofacts": len(G), "documents": int(G.livrable_id.nunique()), "assertions": len(D), "communes_par_code": len(codes),
             "meme_lieu_geofacts": int((G.facettes != "").sum()), "meme_lieu_assertions": int((D.facettes != "").sum()),
