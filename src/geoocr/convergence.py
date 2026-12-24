@@ -19,6 +19,7 @@ import re
 import numpy as np
 import pandas as pd
 from . import espaces as ES
+from . import parallele as PA
 from shapely import STRtree, points
 from shapely.geometry import Point
 
@@ -349,7 +350,7 @@ def converger(M, O, lieux, gaz, R, xy_objets=None, formes=None, geom_de=None, re
     lots = [(lid, Md.sort_values(["passage", "debut"]), par_doc_O.get(lid, O.iloc[:0])) for lid, Md in noms.groupby("livrable_id", sort=True)]
     _ETAT.update(lieux=lieux, gaz=gaz, R=R, xy=xy_objets or {}, formes=formes or {}, geom_de=geom_de, relations=relations,
                  classes=classes)
-    if nproc and nproc > 1 and len(lots) > nproc:
+    if PA.FORK and nproc and nproc > 1 and len(lots) > nproc:
         import gc, multiprocessing as mp
         gc.freeze()
         with mp.get_context("fork").Pool(nproc) as pool:

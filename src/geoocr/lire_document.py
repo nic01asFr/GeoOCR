@@ -95,7 +95,7 @@ def preparer(pages, titre, id_=None, dossier=None, source_url=None, millesime=No
     con.close()
     (D / "espace.json").write_text(json.dumps({"nom": f"document {id_}", "titre": titre, "geomind": str(REG), "corpus": CORPUS,
                                                "base": "corpus.duckdb", "apprend": False,
-                                               "gazetteer": "texte", "uri_document": URI_DOCUMENT,
+                                               "gazetteer": "texte", "mentions": "toutes", "uri_document": URI_DOCUMENT,
                                                "extraction": {"methode": extraction, "service": None, "modele": None},
                                                "empreinte_document": empreinte}, ensure_ascii=False, indent=1))
     json.dump(document_normalise(id_, titre, pages, lignes, sections, extraction, empreinte, metadonnees, pages_extraites),

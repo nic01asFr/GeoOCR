@@ -32,6 +32,12 @@ def test_carte_meme_resultat_en_serie_et_en_processus(monkeypatch):
     assert serie == processus == [sum(l) for l in lots]
 
 
+def test_sans_fork_les_lots_restent_dans_le_processus(monkeypatch):
+    monkeypatch.setattr(PA, "SEUIL", 1); monkeypatch.setattr(PA, "FORK", False)
+    monkeypatch.setattr(PA.mp, "get_context", lambda *a: (_ for _ in ()).throw(AssertionError("aucun processus attendu")))
+    assert PA.carte(_somme, [[1, 2], [3]], 3) == [3, 3]
+
+
 def test_carte_en_dessous_du_seuil_ne_cree_pas_de_processus(monkeypatch):
     def interdit(*a, **k):
         raise AssertionError("aucun processus attendu")

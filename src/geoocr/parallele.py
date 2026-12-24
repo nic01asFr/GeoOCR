@@ -11,11 +11,12 @@ import multiprocessing as mp
 from .chemins import variable
 
 SEUIL = int(variable("SEUIL_PARALLELE") or 5000)
+FORK = "fork" in mp.get_all_start_methods()      # absent sous Windows : les lots y tournent tous dans le processus courant
 
 
 def en_processus(elements):
     """Les lots d'un calcul sur elements elements partent-ils en processus fils ?"""
-    return elements >= SEUIL
+    return FORK and elements >= SEUIL
 
 
 def carte(fonction, lots, elements, processus=None):

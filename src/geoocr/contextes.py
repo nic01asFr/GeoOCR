@@ -13,6 +13,7 @@ import duckdb, pandas as pd
 from . import normalisation as V
 from . import espaces as ES
 from . import journal as JR
+from . import parallele as PA
 
 from .chemins import REG, PAQUET
 OUT = REG / "out"
@@ -116,7 +117,7 @@ def calculer_textes(L, textes, nproc=1):
     if "strate" not in L.columns:
         L = L.copy(); L["strate"] = L.apply(JR.strate, axis=1)
     passages = sorted(L.passage.unique())
-    if nproc > 1 and len(passages) > 1000:
+    if PA.FORK and nproc > 1 and len(passages) > 1000:
         import multiprocessing as mp
         n = min(nproc, len(passages) // 500)
         _LOT.update(L=L, textes=textes, lots=[set(passages[i::n]) for i in range(n)])
