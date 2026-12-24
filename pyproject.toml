@@ -37,7 +37,7 @@ Demo = "https://nic01asfr.github.io/geoocr/"
 
 [project.optional-dependencies]
 service = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "httpx2"]
 
 [project.scripts]
 geoocr = "geoocr.cli:main"
@@ -47,3 +47,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 geoocr = ["declarations/*.json", "declarations/**/*.json", "contrats/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
