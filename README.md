@@ -65,6 +65,11 @@ Une page sans texte peut être envoyée à un service de vision compatible avec 
 Les modèles attendus sont déclarés dans `src/geoocr/ecrire_declarations.py`, règle `ingestion`. Sans service, la page est signalée
 comme non lue et le reste du document est lu.
 
+## Avec un assistant IA
+
+[skills/geoocr/SKILL.md](skills/geoocr/SKILL.md) apprend à un assistant qui a accès au terminal à lire un document avec GeoOCR et à vérifier
+ce qu'il en tire. Pour Claude Code, copier le dossier `skills/geoocr` dans `~/.claude/skills/`.
+
 ## Aller plus loin
 
 | Document | Sujet |
