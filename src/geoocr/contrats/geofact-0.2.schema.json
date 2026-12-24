@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geoocr:contrat:geofact/0.2",
+  "title": "geofact 0.2 : un fait lu dans un document, avec son ancrage et ses roles",
+  "description": "Un geofact est un fait/0.1 lu dans un document : la cible est le lieu, le predicat dit ce que le document en fait (document_etudie, document_localise, document_mentionne...), la valeur designe le document. Grain : la mention (un lieu, a un endroit du document) ; les mentions d'un meme lieu dans un meme document partagent leur assertion. Il ajoute a fait/0.1 : document, ancrage, mention, roles, identite, citation. Le tronc fait/0.1 est recopie ici a l'identique (tests/contrats le verifie). Dans un export, la geometrie est rangee une fois par lieu (lieux.geojson.gz, identifiant = cible.uri) ; la cible garde son centroide et son emprise.",
+  "type": "object",
+  "required": ["contrat", "id", "assertion", "cible", "predicat", "valeur", "source", "validite", "confiance", "statut", "methode", "provenance",
+               "document", "ancrage", "mention", "roles", "identite", "citation"],
+  "properties": {
+    "contrat": {"const": "geofact/0.2"},
+    "id": {"type": "string", "description": "empreinte de la mention (document, passage, debut, fin, referentiel, code)"},
+    "assertion": {"type": "string", "description": "identifiant de l'assertion (document, lieu) a laquelle la mention appartient"},
+    "cible": {"$ref": "#/$defs/cible"},
+    "predicat": {"type": "string", "pattern": "^document_[a-z_]+$"},
+    "valeur": {"$ref": "#/$defs/valeur"},
+    "geometrie": {"$ref": "#/$defs/geometrie"},
+    "source": {"$ref": "#/$defs/source"},
+    "validite": {"$ref": "#/$defs/validite"},
+    "confiance": {"type": "number", "minimum": 0, "maximum": 1, "description": "confiance de l'assertion (document, lieu)"},
+    "statut": {"enum": ["verifie", "presomption_haute", "presomption", "presomption_basse", "a_verifier", "exclu"],
+               "description": "statut de l'assertion (document, lieu)"},
+    "couche": {"type": ["string", "null"], "description": "couche de carte de l'assertion : principale, secondaire"},
+    "mentions_assertion": {"type": "integer", "minimum": 0,
+                           "description": "nombre de mentions du lieu dans le document qui portent le role et le statut de l'assertion ; l'export n'en garde que les premieres comme geofacts"},
+    "methode": {"const": "lu"},
+    "provenance": {
+      "allOf": [{"$ref": "#/$defs/provenance"}],
+      "properties": {
+        "lecture": {"type": "string", "description": "methode de lecture (texte_geomind : lecture et convergence)"},
+        "extraction": {
+          "type": "object",
+          "required": ["methode"],
+          "properties": {
+            "methode": {"enum": ["couche_texte", "ocr", "vision", "texte", "client"],
+                        "description": "client : texte extrait par le client qui a fourni le document"},
+            "service": {"type": ["string", "null"]},
+            "modele": {"type": ["string", "null"]}
+          }
+        },
+        "empreinte_document": {"type": ["string", "null"], "description": "SHA-256 du fichier lu, quand GeoOCR l'a lu lui-meme"}
+      }
+    },
+    "document": {
+      "type": "object",
+      "required": ["uri", "id"],
+      "properties": {
+        "uri": {"$ref": "#/$defs/uri"},
+        "id": {"type": "string", "description": "identifiant du document chez le client"},
+        "titre": {"type": ["string", "null"]}
+      }
+    },
+    "ancrage": {
+      "type": "object",
+      "required": ["passage", "debut", "fin"],
+      "properties": {
+        "page": {"type": ["integer", "null"], "minimum": 1},
+        "passage": {"type": "integer", "description": "passage du corpus (rang de chunks)"},
+        "debut": {"type": "integer", "minimum": 0, "description": "position du debut de la mention dans le passage"},
+        "fin": {"type": "integer", "minimum": 0},
+        "cadre": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 4, "maxItems": 4,
+                  "description": "[x0, y0, x1, y1] dans la page, quand l'extraction le donne ; jamais invente"},
+        "morceau_client": {"type": ["string", "null"], "description": "identifiant du morceau du client qui contient la mention (le premier, s'il y en a plusieurs)"},
+        "morceaux_client": {"type": "array", "items": {"type": "string"}, "description": "tous les morceaux du client qui contiennent la mention (morceaux qui se recouvrent) ; present quand le client a donne ses morceaux"}
+      }
+    },
+    "mention": {
+      "type": "object",
+      "required": ["motif"],
+      "properties": {
+        "forme": {"type": ["string", "null"], "description": "forme ecrite dans le texte"},
+        "motif": {"type": "string", "description": "forme lue, normalisee"},
+        "categorie": {"type": ["string", "null"], "description": "categorie de lecture (commune, toponymie:<nature>, ban:voie...)"},
+        "statut": {"type": ["string", "null"], "description": "statut de la mention seule"},
+        "confiance": {"type": ["number", "null"]}
+      }
+    },
+    "roles": {
+      "type": "object",
+      "required": ["role_passage", "role_lieu"],
+      "properties": {
+        "role_passage": {"type": "string", "description": "corps, annexe, legende, sommaire, citation..."},
+        "genre": {"type": ["string", "null"], "description": "genre du document : rapport, arrete"},
+        "role_lieu": {"type": "string", "description": "role du lieu dans le document (assertion) : territoire_etude, site, exemple, mention..."},
+        "role_mention": {"type": ["string", "null"], "description": "role lu sur cette mention seule"},
+        "raison_role": {"type": ["string", "null"], "description": "regle qui a decide du role de la mention"},
+        "couche_carte": {"enum": ["principale", "secondaire", "exclue"]}
+      }
+    },
+    "identite": {
+      "type": "object",
+      "required": ["ambigu"],
+      "properties": {
+        "candidats": {"type": "array", "items": {"type": "string"}, "description": "identites possibles, referentiel:code"},
+        "ambigu": {"type": "boolean"},
+        "convergence": {"type": ["string", "null"]},
+        "appuis": {"type": "array", "items": {"type": "string"}},
+        "contredite_par": {
+          "type": "array",
+          "description": "relations enoncees, contredites par les geometries, qui designent cette identite comme sans doute fausse (homonymie revelee : la riviere lue comme departement) ; le statut devient a_verifier, sauf lieu verifie par une personne",
+          "items": {"type": "object", "required": ["predicat", "objet"],
+                    "properties": {"predicat": {"type": "string"}, "expression": {"type": "string"}, "objet": {"type": "string"},
+                                   "phrase": {"type": "string"}, "mesure": {"type": ["string", "null"]}}}
+        },
+        "source": {"type": ["string", "null"], "description": "d'ou vient l'identite (lecture, service, meme_lieu...)"},
+        "decision": {"type": ["string", "null"]},
+        "raison": {"type": ["string", "null"]},
+        "controle_code": {"type": "string", "pattern": "^(ok|echec:[a-z_]+)$", "description": "controle d'un code lu par un service (OCR, vision) : motif declare, code de l'objet resolu, position ; un echec rend le geofact a_verifier"}
+      }
+    },
+    "citation": {"type": "string", "description": "extrait du passage centre sur la mention"},
+    "jugements": {
+      "type": "array",
+      "description": "jugements des personnes qui s'appliquent a ce geofact (journal de l'espace) ; le statut en decoule : juste -> verifie, faux -> exclu, desaccord -> a_verifier",
+      "items": {
+        "type": "object",
+        "required": ["id", "verdict", "auteur"],
+        "properties": {
+          "id": {"type": "string"},
+          "verdict": {"enum": ["juste", "partiel", "ambigu", "faux"]},
+          "auteur": {"type": "string"},
+          "valide_par": {"type": ["string", "null"]},
+          "juge_le": {"type": ["string", "null"]},
+          "correction": {"type": ["object", "null"], "description": "uri, point [lon, lat], commune ou description"},
+          "origine": {"type": ["object", "string", "null"], "description": "le client et sa reference (ex. une correction du client)"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "uri": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*:\\S.*$",
+            "description": "identifiant prefixe par son referentiel (adminexpress-cog:commune:83126, ign-bdtopo:objet:..., sandre:masse_eau:...). Limite connue : les voies BAN sans code et certains objets nommes portent leur nom dans l'identifiant (ban:voie:83126|corniche michel pacha), espaces compris"},
+    "cible": {
+      "type": "object",
+      "required": ["uri", "referentiel", "code"],
+      "properties": {
+        "uri": {"$ref": "#/$defs/uri"},
+        "referentiel": {"type": "string", "description": "referentiel de lecture (insee:commune, ign:bdtopo, ban, zonage:inpn...)"},
+        "code": {"type": "string", "description": "code natif dans le referentiel"},
+        "type": {"type": ["string", "null"], "description": "commune, departement, region, epci, objet, point..."},
+        "nature": {"type": ["string", "null"], "description": "classe de l'objet (toponymie:<classe BD TOPO>, ban:voie, route:pr...)"},
+        "libelle": {"type": ["string", "null"]},
+        "centroide": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "[lon, lat] EPSG:4326"},
+        "emprise": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "[ouest, sud, est, nord] EPSG:4326"},
+        "communes": {"type": "array", "items": {"type": "string"}, "description": "codes INSEE de rattachement"},
+        "facettes": {"type": "array", "items": {"$ref": "#/$defs/uri"}, "description": "autres identites du meme lieu (meme_lieu)"}
+      }
+    },
+    "valeur": {
+      "type": "object",
+      "properties": {
+        "libelle": {"type": ["string", "null"]},
+        "code": {"type": ["string", "null"]},
+        "uri": {"type": ["string", "null"]},
+        "complements": {"type": "object"}
+      }
+    },
+    "geometrie": {
+      "type": ["object", "null"],
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["Point", "MultiPoint", "LineString", "MultiLineString", "Polygon", "MultiPolygon", "GeometryCollection"]},
+        "coordinates": {"type": "array"},
+        "geometries": {"type": "array"}
+      },
+      "description": "GeoJSON EPSG:4326, simplifiee ; absente quand l'export la range une fois par lieu (lieux.geojson.gz)"
+    },
+    "source": {
+      "type": "object",
+      "required": ["referentiel"],
+      "properties": {
+        "referentiel": {"type": "string", "description": "referentiel ou corpus d'ou vient le fait"},
+        "millesime": {"type": ["string", "null"]},
+        "autorite": {"type": ["string", "null"]},
+        "licence": {"type": ["string", "null"]},
+        "adresse": {"type": ["string", "null"]}
+      }
+    },
+    "validite": {
+      "type": "object",
+      "properties": {
+        "debut": {"type": ["string", "null"]},
+        "fin": {"type": ["string", "null"]}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["moteur"],
+      "properties": {
+        "moteur": {"type": "string", "description": "geoocr <version du package>"},
+        "version": {"type": ["string", "null"], "description": "empreinte du code et des regles qui ont produit l'enregistrement"},
+        "donnees": {"type": "object", "description": "versions des paquets de donnees ou des referentiels interroges"}
+      }
+    }
+  }
+}

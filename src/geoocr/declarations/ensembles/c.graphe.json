@@ -1,0 +1,27 @@
+{
+ "id": "c.graphe",
+ "titre": "Graphe semantique du vocabulaire de geomind : noeuds = objets des tables declarees (classes, tetes de nom, expressions de predicats, cles de lecture, patrons partages, propositions) avec un texte de description ; aretes = sous-tables de role arete. Les propositions n'en sont pas : elles se mesurent au graphe",
+ "nature": "savoir",
+ "savoir": {
+  "tables": [
+   "",
+   ".aretes"
+  ],
+  "produit_par": "chaine de lecture d'un espace (ecrire_espace.py)",
+  "publication": "geomind_pilote.py publier, lance dans l'espace (GEOMIND_ESPACE)",
+  "regles": [
+   "graphe_semantique"
+  ]
+ },
+ "identite": {
+  "cle": "espace,cle",
+  "espace": "geomind:noeud"
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "chercher"
+ ]
+}

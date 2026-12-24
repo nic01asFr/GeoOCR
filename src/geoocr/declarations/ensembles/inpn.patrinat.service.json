@@ -1,0 +1,126 @@
+{
+ "id": "inpn.patrinat.service",
+ "titre": "Espaces proteges et inventaires du patrimoine naturel (INPN, PatriNat) diffuses par le service WFS de la Geoplateforme : Natura 2000, ZNIEFF, reserves, parcs, arretes de biotope, Ramsar, biosphere, sites classes, Conservatoire du littoral",
+ "nature": "source",
+ "source": {
+  "producteur": "PatriNat (OFB, MNHN, CNRS, IRD) ; diffusion IGN",
+  "acces": {
+   "type": "service",
+   "url": "https://data.geopf.fr/wfs/ows",
+   "cache": null,
+   "regles": [
+    "emprise dans le filtre CQL : bbox(geometrie, lon_min, lat_min, lon_max, lat_max, 'EPSG:4326') ; un autre ordre ou l'oubli du systeme de coordonnees rend 0 resultat SANS erreur (mesure du projet referentiels, 24/10/2026, confirmee ici)",
+    "jamais le parametre BBOX avec CQL_FILTER (HTTP 500)",
+    "tuiles de 1 degre au plus",
+    "SORTBY sur la cle des que l'on pagine",
+    "limite publiee : 30 requetes par seconde, puis refus 429 et blocage 5 s ; relance avec attente (retry-after)",
+    "couches patrinat_<type>:<type> ; cle id_mnhn (FR + 7 chiffres, ou 9 chiffres pour une ZNIEFF) ; geometrie geom ; systeme par defaut EPSG:3857 : toujours demander SRSNAME=EPSG:4326",
+    "catalogue d'une couche lu une fois sans geometrie (PROPERTYNAME) ; geometrie d'un zonage par id_mnhn, au premier besoin"
+   ]
+  },
+  "licence": "Licence Ouverte 2.0",
+  "licence_releve": {
+   "relevee": false,
+   "preuve": null,
+   "lu_le": "2026-12-19",
+   "note": "les jeux INPN (espaces proteges, ZNIEFF) sont publies en Licence Ouverte sur inpn.mnhn.fr et data.gouv.fr ; le service WFS ne la rappelle pas : a relever sur la fiche du jeu"
+  },
+  "rythme": "continu",
+  "detection": {
+   "type": "millesime",
+   "valeur": "service:2026-12"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "id_mnhn",
+  "espace": "inpn",
+  "pivots": [],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "nom_site",
+   "role": "principal"
+  }
+ ],
+ "classes": [
+  {
+   "classe": "zonage/{couche}",
+   "critere": "couche"
+  }
+ ],
+ "geometrie": {
+  "type": "selon_requete",
+  "acces": "direct"
+ },
+ "operations": [
+  "compter",
+  "echantillonner",
+  "resoudre"
+ ],
+ "interrogation": {
+  "protocole": "wfs",
+  "url": "https://data.geopf.fr/wfs/ows",
+  "debit_par_s": 10,
+  "delai_s": 120,
+  "page_max": 5000,
+  "parametres_communs": {
+   "OUTPUTFORMAT": "application/json",
+   "SRSNAME": "EPSG:4326"
+  },
+  "cles": [
+   {
+    "cle_service": "id_mnhn",
+    "notre_cle": "code lu dans le texte (FR9301999, 930012345)",
+    "operateurs": [
+     "="
+    ]
+   },
+   {
+    "cle_service": "nom_site",
+    "notre_cle": "nom lu apres une tete de zonage (mots significatifs)",
+    "operateurs": [
+     "= apres normalisation"
+    ]
+   }
+  ],
+  "requetes": {
+   "catalogue_couche": {
+    "but": "codes et noms de tous les zonages d'une couche, sans geometrie",
+    "couche": "{couche}",
+    "parametres": {
+     "CQL_FILTER": "id_mnhn IS NOT NULL",
+     "PROPERTYNAME": "id_mnhn,nom_site,territoire,operateur",
+     "SORTBY": "id_mnhn",
+     "COUNT": "{n}"
+    },
+    "resultat": "liste",
+    "lit": {
+     "liste": "features",
+     "champs": {
+      "id": "properties.id_mnhn",
+      "nom": "properties.nom_site",
+      "territoire": "properties.territoire"
+     }
+    }
+   },
+   "zonage_par_code": {
+    "but": "un zonage et sa geometrie par son code",
+    "couche": "{couche}",
+    "parametres": {
+     "CQL_FILTER": "id_mnhn='{code}'"
+    },
+    "resultat": "liste",
+    "lit": {
+     "liste": "features",
+     "champs": {
+      "id": "properties.id_mnhn",
+      "nom": "properties.nom_site"
+     }
+    }
+   }
+  }
+ }
+}

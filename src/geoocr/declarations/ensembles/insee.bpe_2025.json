@@ -1,0 +1,73 @@
+{
+ "id": "insee.bpe_2025",
+ "titre": "Base permanente des equipements 2025",
+ "nature": "source",
+ "source": {
+  "producteur": "INSEE",
+  "acces": {
+   "type": "fichier",
+   "url": "https://www.insee.fr/fr/statistiques/fichier/8217525/BPE25.zip",
+   "cache": "sources/bpe25.zip",
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "rythme": "annuel",
+  "detection": {
+   "type": "millesime",
+   "valeur": "2025"
+  },
+  "precision_m": {
+   "champ": "TR_DIST_PRECISION",
+   "valeurs": {
+    "< 100": 100,
+    "[100 - 500[": 500,
+    ">= 500": null,
+    "_U": null,
+    "_Z": null
+   }
+  },
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "rang dans le millesime (pas d'identifiant stable publie)",
+  "espace": "insee:bpe",
+  "pivots": [
+   {
+    "espace": "insee:commune",
+    "champ": "DEPCOM"
+   },
+   {
+    "espace": "insee:siret",
+    "champ": "SIRET"
+   },
+   {
+    "espace": "insee:iris",
+    "champ": "DCIRIS"
+   }
+  ],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "NOMRS",
+   "role": "principal"
+  }
+ ],
+ "classes": [
+  {
+   "classe": "bpe/{TYPEQU}",
+   "critere": "TYPEQU"
+  }
+ ],
+ "geometrie": {
+  "type": "point",
+  "crs": "EPSG:2154",
+  "acces": "index"
+ },
+ "operations": [
+  "decrire",
+  "relier",
+  "chercher"
+ ],
+ "note": "precision par objet : erreur maximale de positionnement declaree par l'INSEE (TR_DIST_PRECISION)"
+}

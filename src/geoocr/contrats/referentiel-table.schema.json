@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "referentiel-table/0.1",
+  "title": "Descripteur d'une table de référentiel dans un document Grist",
+  "description": "Copie du schéma du projet Widgets Grist/projects/referentiels (docs/referentiel-table.schema.json), contrat referentiel-table/0.1. Ne pas modifier ici : toute évolution se fait dans le projet referentiels puis se recopie.",
+  "type": "object",
+  "required": ["contrat", "nom", "table", "cle", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "contrat": { "const": "referentiel-table/0.1" },
+    "nom": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$", "description": "Nom du référentiel, celui que porte Liaisons.referentiel." },
+    "table": { "type": "string", "minLength": 1, "description": "Table Grist qui porte le référentiel." },
+    "cle": { "type": "string", "minLength": 1, "description": "Colonne qui identifie un objet de façon unique et stable." },
+    "libelle": { "type": "string", "description": "Colonne à afficher pour une personne." },
+    "geometrie": {
+      "type": "object",
+      "required": ["colonne", "format"],
+      "additionalProperties": false,
+      "properties": {
+        "colonne": { "type": "string", "minLength": 1 },
+        "format": { "enum": ["wkt"], "description": "Seul le WKT est défini en 0.1 ; lonlat (deux colonnes) pourra s'ajouter sans rien casser." },
+        "crs": { "const": "EPSG:4326", "description": "Longitude puis latitude." }
+      }
+    },
+    "identifiants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["colonne", "referentiel"],
+        "additionalProperties": false,
+        "properties": { "colonne": { "type": "string", "minLength": 1 }, "referentiel": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$" } }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["tabulaire", "wfs", "api", "grist"] },
+        "adresse": { "type": "string" },
+        "couche": { "type": "string" },
+        "licence": { "type": "string" },
+        "millesime": { "type": "string" }
+      }
+    },
+    "attributs": { "type": "array", "description": "Champs au format Table Schema (name, type, constraints…).", "items": { "type": "object" } }
+  }
+}

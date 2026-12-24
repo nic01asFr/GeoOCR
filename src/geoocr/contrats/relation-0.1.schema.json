@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geoocr:contrat:relation/0.1",
+  "title": "relation 0.1 : une relation entre lieux enoncee dans un document",
+  "description": "Relation spatiale lue dans une phrase (« X traverse Y », « entre X et Y ») entre deux lieux d'un meme document, puis verifiee sur leurs geometries. Le sujet, l'objet et l'objet_2 sont les cible.uri des geofacts du document. Le verdict ne change pas l'identite des lieux : une relation contredite le signale (identite_sujet_contredite).",
+  "type": "object",
+  "required": ["contrat", "document", "sujet", "predicat", "objet", "expression", "phrase", "verdict", "ancrage"],
+  "properties": {
+    "contrat": {"const": "relation/0.1"},
+    "document": {"type": "string", "description": "uri du document"},
+    "sujet": {"type": "string", "description": "uri du lieu sujet"},
+    "predicat": {"type": "string", "description": "predicat declare (traverse, borde, a_cheval_sur, entre...)"},
+    "objet": {"type": "string"},
+    "objet_2": {"type": ["string", "null"], "description": "second objet d'un predicat ternaire (entre X et Y)"},
+    "expression": {"type": "string", "description": "expression lue qui porte le predicat"},
+    "phrase": {"type": "string"},
+    "verdict": {"enum": ["verifiee", "contredite", "non_verifiable"]},
+    "mesure": {"type": ["string", "null"], "description": "mesure geometrique qui fonde le verdict"},
+    "representation": {"type": ["string", "null"], "description": "geometries utilisees pour verifier"},
+    "identite_sujet_contredite": {"type": "boolean"},
+    "ancrage": {
+      "type": "object",
+      "required": ["passage"],
+      "properties": {
+        "page": {"type": ["integer", "null"], "minimum": 1},
+        "passage": {"type": "integer"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "moteur": {"type": "string"},
+        "version": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

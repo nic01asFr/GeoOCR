@@ -1,0 +1,27 @@
+{
+ "id": "c.territoire_documents",
+ "titre": "Territoire de chaque livrable du corpus : statut (local, multi, national, indetermine), departement principal et departements du territoire",
+ "nature": "savoir",
+ "savoir": {
+  "tables": [
+   ".noms_courants"
+  ],
+  "produit_par": "chaine de lecture d'un espace (ecrire_espace.py)",
+  "publication": "geomind_pilote.py publier, lance dans l'espace (GEOMIND_ESPACE)",
+  "regles": [
+   "majuscule",
+   "territoire"
+  ]
+ },
+ "identite": {
+  "cle": "livrable_id",
+  "espace": "corpus:livrable"
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "chercher"
+ ]
+}

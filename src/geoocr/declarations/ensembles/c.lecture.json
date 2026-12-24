@@ -1,0 +1,32 @@
+{
+ "id": "c.lecture",
+ "titre": "Lecture territoire d'abord : mentions resolues dans le territoire de leur document (documents locaux et multi-departements)",
+ "nature": "savoir",
+ "savoir": {
+  "tables": [
+   ".mots_courants"
+  ],
+  "produit_par": "chaine de lecture d'un espace (ecrire_espace.py)",
+  "publication": "geomind_pilote.py publier, lance dans l'espace (GEOMIND_ESPACE)",
+  "regles": [
+   "majuscule",
+   "mots_courants",
+   "homonymes",
+   "prenoms",
+   "organismes",
+   "territoire",
+   "personnes"
+  ]
+ },
+ "identite": {
+  "cle": "livrable_id,passage,debut",
+  "espace": "geomind:mention"
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "chercher"
+ ]
+}

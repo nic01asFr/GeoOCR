@@ -1,0 +1,79 @@
+{
+ "id": "c.gazetteer",
+ "titre": "Gazetteer national, compile departement par departement : communes, anciens noms, EPCI, toponymie, voies et lieux-dits BAN ; chaque entite porte ses departements (un nom ne se resout que dans le territoire de son document)",
+ "nature": "composition",
+ "composition": {
+  "operateur": "unir",
+  "entrees": [
+   "c.communes_france",
+   "insee.cog.mouvements",
+   "ign.bdtopo.departements",
+   "ban.departements"
+  ],
+  "parametres": {
+   "partition": "departement",
+   "identite": [
+    "pivot:insee:commune",
+    "position+libelle",
+    "embedding (non utilise dans le pilote)"
+   ]
+  },
+  "regles": [
+   "identite_position_libelle"
+  ],
+  "registres": []
+ },
+ "identite": {
+  "cle": "entite_id",
+  "espace": "geomind:entite",
+  "pivots": [
+   {
+    "espace": "insee:commune",
+    "champ": "insee"
+   }
+  ],
+  "validite": {}
+ },
+ "geometrie": {
+  "type": "point",
+  "crs": "EPSG:2154",
+  "acces": "index"
+ },
+ "operations": [
+  "resoudre",
+  "relier"
+ ],
+ "noms": [
+  {
+   "champ": "nom",
+   "role": "principal"
+  }
+ ],
+ "tables": {
+  ".entrees": {
+   "cle": "entite_id,source,id_source,nom",
+   "role": "alias",
+   "forme": "nom_norm",
+   "de": {
+    "espace": "geomind:entite",
+    "champ": "entite_id"
+   }
+  },
+  ".communes": {
+   "cle": "code_insee",
+   "role": "attribut",
+   "de": {
+    "espace": "insee:commune",
+    "champ": "code_insee"
+   },
+   "geometrie": {
+    "type": "surface",
+    "crs": "EPSG:2154"
+   }
+  },
+  ".noms_grammaire": {
+   "cle": "nom,referentiel,classe,nature",
+   "role": "lexique"
+  }
+ }
+}

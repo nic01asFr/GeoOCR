@@ -1,0 +1,45 @@
+{
+ "id": "osm.id_presets",
+ "titre": "Presets iD (schema d'etiquetage OSM) et traductions francaises",
+ "nature": "source",
+ "source": {
+  "producteur": "OpenStreetMap / id-tagging-schema",
+  "acces": {
+   "type": "fichier",
+   "url": "https://cdn.jsdelivr.net/npm/@openstreetmap/id-tagging-schema/dist/",
+   "cache": "sources/osm_presets.json",
+   "regles": []
+  },
+  "licence": "ISC",
+  "rythme": "mensuel",
+  "detection": {
+   "type": "empreinte",
+   "fichiers": [
+    "sources/osm_presets.json",
+    "sources/osm_translations_fr.json"
+   ]
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "pid",
+  "espace": "osm:preset",
+  "pivots": [],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "nom",
+   "role": "principal"
+  }
+ ],
+ "classes": [],
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre"
+ ]
+}

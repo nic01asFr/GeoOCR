@@ -1,0 +1,35 @@
+{
+ "id": "c.anti_lexique_prenoms",
+ "titre": "Prenoms courants (anti-lexique)",
+ "nature": "composition",
+ "composition": {
+  "operateur": "deriver",
+  "entrees": [
+   "insee.prenoms"
+  ],
+  "parametres": {},
+  "regles": [
+   "prenoms"
+  ],
+  "registres": []
+ },
+ "identite": {
+  "cle": "forme",
+  "espace": "geomind:prenom",
+  "pivots": [],
+  "validite": {}
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre"
+ ],
+ "noms": [
+  {
+   "champ": "forme",
+   "role": "principal"
+  }
+ ]
+}

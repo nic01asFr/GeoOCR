@@ -1,0 +1,51 @@
+{
+ "id": "insee.cog.communes",
+ "titre": "COG : communes, arrondissements municipaux, communes deleguees et associees",
+ "nature": "source",
+ "source": {
+  "producteur": "INSEE",
+  "acces": {
+   "type": "fichier",
+   "url": "https://www.insee.fr/fr/statistiques/fichier/8377162/v_commune_2025.csv",
+   "cache": "sources/cog_communes_2025.csv",
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "rythme": "annuel",
+  "detection": {
+   "type": "millesime",
+   "valeur": "2025"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "TYPECOM,COM",
+  "espace": "insee:commune",
+  "pivots": [],
+  "validite": {
+   "debut": null,
+   "fin": null
+  }
+ },
+ "noms": [
+  {
+   "champ": "LIBELLE",
+   "role": "principal"
+  }
+ ],
+ "classes": [
+  {
+   "classe": "unite_administrative/commune",
+   "critere": "TYPECOM in (COM, ARM, COMD, COMA)"
+  }
+ ],
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre",
+  "relier"
+ ]
+}

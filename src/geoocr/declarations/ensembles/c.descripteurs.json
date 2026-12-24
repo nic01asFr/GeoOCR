@@ -1,0 +1,63 @@
+{
+ "id": "c.descripteurs",
+ "titre": "Descripteurs referentiel-table/0.1 de chaque index (cle, libelle, geometrie WKT EPSG:4326, source) pour l'export vers Grist et Atlas ; ecarts entre declaration et index",
+ "nature": "composition",
+ "composition": {
+  "operateur": "decrire",
+  "entrees": [
+   "ban.departements",
+   "ban.service",
+   "c.anti_lexique_prenoms",
+   "c.classes",
+   "c.cles_de_lecture",
+   "c.communes_france",
+   "c.enchainements",
+   "c.gazetteer",
+   "c.grammaire_interrogee",
+   "c.grammaire_noms",
+   "c.graphe",
+   "c.lecture",
+   "c.patrons",
+   "c.predicats_textuels",
+   "c.qualification_services",
+   "c.territoire_documents",
+   "c.territoires_fr",
+   "c.vecteurs",
+   "dinum.geoapi.communes",
+   "dinum.geoapi.departements",
+   "dinum.geoapi.regions",
+   "dinum.geoapi.service",
+   "ign.bdtopo.departements",
+   "ign.bdtopo.service",
+   "ign.bdtopo.valeurs_nature",
+   "inpn.patrinat.service",
+   "insee.bpe_2025",
+   "insee.bpe_typequ",
+   "insee.cog.communes",
+   "insee.cog.mouvements",
+   "insee.prenoms",
+   "insee.sirene.service",
+   "osm.id_presets",
+   "sandre.bassins.service",
+   "sandre.masses_eau.service",
+   "transport.gtfs.service"
+  ],
+  "parametres": {
+   "contrat": "referentiel-table/0.1",
+   "schema": "contrats/referentiel-table.schema.json"
+  },
+  "regles": [],
+  "registres": []
+ },
+ "identite": {
+  "cle": "ensemble",
+  "espace": "geomind:ensemble"
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "decrire"
+ ]
+}

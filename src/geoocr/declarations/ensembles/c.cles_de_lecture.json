@@ -1,0 +1,26 @@
+{
+ "id": "c.cles_de_lecture",
+ "titre": "Cles de lecture : patrons de contexte forts du plan (tete + connecteur -> classe attendue), appliques a la lecture (article restitue, repechage, restriction a la classe)",
+ "nature": "savoir",
+ "savoir": {
+  "tables": [
+   ""
+  ],
+  "produit_par": "chaine de lecture d'un espace (ecrire_espace.py)",
+  "publication": "geomind_pilote.py publier, lance dans l'espace (GEOMIND_ESPACE)",
+  "regles": [
+   "cles_de_lecture"
+  ]
+ },
+ "identite": {
+  "cle": "tete,connecteur",
+  "espace": "geomind:cle_de_lecture"
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "chercher"
+ ]
+}

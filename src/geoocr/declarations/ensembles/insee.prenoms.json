@@ -1,0 +1,42 @@
+{
+ "id": "insee.prenoms",
+ "titre": "Fichier des prenoms (edition departementale, copie open data Lanester)",
+ "nature": "source",
+ "source": {
+  "producteur": "INSEE",
+  "acces": {
+   "type": "fichier",
+   "url": "https://www.insee.fr/fr/statistiques/2540004 (copie : data.lanester / opendata 56)",
+   "cache": "sources/prenoms_56.csv",
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "rythme": "annuel",
+  "detection": {
+   "type": "empreinte"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "preusuel",
+  "espace": "insee:prenom",
+  "pivots": [],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "preusuel",
+   "role": "principal"
+  }
+ ],
+ "classes": [],
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre"
+ ],
+ "note": "copie departementale : seule la liste des prenoms courants est utilisee"
+}

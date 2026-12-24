@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geoocr:contrat:document/0.1",
+  "title": "document 0.1 : le document normalise que GeoOCR lit",
+  "description": "Ce que l'ingestion rend, quel que soit le format d'origine : pages, blocs et, quand l'extraction les donne, mots situes. Chaque page garde sa methode d'extraction ; une page sans texte lisible est marquee a_extraire et le document est lu sur ses autres pages. Un bloc de type paragraphe est un passage de lecture : son rang (passage) est celui des ancrages des geofacts.",
+  "type": "object",
+  "required": ["contrat", "id", "uri", "titre", "pages"],
+  "properties": {
+    "contrat": {"const": "document/0.1"},
+    "id": {"type": "string"},
+    "uri": {"type": "string"},
+    "empreinte": {"type": ["string", "null"], "description": "SHA-256 du fichier d'origine, ou du texte fourni"},
+    "titre": {"type": "string"},
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["numero", "methode", "blocs"],
+        "properties": {
+          "numero": {"type": "integer", "minimum": 1},
+          "largeur": {"type": ["number", "null"]},
+          "hauteur": {"type": ["number", "null"]},
+          "methode": {"enum": ["couche_texte", "ocr", "vision", "texte", "a_extraire"]},
+          "service": {"type": ["string", "null"]},
+          "modele": {"type": ["string", "null"]},
+          "confiance": {"type": ["number", "null"]},
+          "a_extraire": {"type": "boolean", "description": "la page reste a extraire (aucun service disponible, envoi non permis) : son texte, s'il y en a, est sa couche texte"},
+          "raison": {"type": ["string", "null"], "description": "pourquoi la page reste a extraire ou n'a pas de texte"},
+          "diagnostic": {
+            "type": "object",
+            "description": "diagnostic de l'ingestion : couche texte suffisante ou non, page figuree",
+            "required": ["etat"],
+            "properties": {
+              "etat": {"enum": ["texte", "sans_texte"]},
+              "raison": {"type": ["string", "null"]},
+              "caracteres": {"type": "integer", "minimum": 0},
+              "part_mots": {"type": "number"},
+              "couverture_images": {"type": "number"},
+              "figuree": {"type": "boolean"},
+              "traits": {"type": "integer", "minimum": 0},
+              "mots_situes": {"type": "number", "description": "part des mots de la couche texte qui ont un cadre"},
+              "ocr": {"type": "object", "properties": {"fin": {"type": ["string", "null"]}, "duree_s": {"type": ["number", "null"]}, "depuis_cache": {"type": "boolean"}, "replis": {"type": "array", "items": {"type": "string"}, "description": "erreurs des services essayes avant celui qui a rendu la page"}, "images": {"type": "integer", "minimum": 0, "description": "images que le modele d'OCR a signalees sans les transcrire (cartes, figures)"}}},
+              "vision": {"type": "object", "description": "lecture des textes des cartes et figures de la page par un modele de vision", "required": ["selection", "fait"], "properties": {"selection": {"type": "string", "description": "pourquoi la page a ete passee a la vision"}, "fait": {"type": "boolean"}, "raison": {"type": ["string", "null"], "description": "pourquoi rien n'a ete garde (service indisponible, envoi non permis, reponse refusee)"}, "lignes": {"type": "integer", "minimum": 0, "description": "textes gardes"}, "ecartees": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}, "description": "textes ecartes : trop longs (texte courant recopie), repetes, deja dans le texte de la page"}, "fin": {"type": ["string", "null"]}, "duree_s": {"type": ["number", "null"]}, "depuis_cache": {"type": "boolean"}, "replis": {"type": "array", "items": {"type": "string"}}}}
+            }
+          },
+          "blocs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "texte"],
+              "properties": {
+                "type": {"enum": ["titre", "paragraphe", "tableau", "legende", "figure"], "description": "figure : textes d'une carte ou d'une figure lus par la vision, un par ligne, joints par le separateur de la regle ingestion.vision"},
+                "methode": {"enum": ["couche_texte", "ocr", "vision", "texte"], "description": "provenance du bloc quand elle differe de celle de sa page (bloc figure : vision)"},
+                "service": {"type": ["string", "null"]},
+                "modele": {"type": ["string", "null"]},
+                "passage": {"type": ["integer", "null"], "description": "rang du passage de lecture"},
+                "cadre": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+                "texte": {"type": "string"},
+                "mots": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["texte", "debut", "fin"],
+                    "properties": {
+                      "texte": {"type": "string"},
+                      "cadre": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "[x0, y0, x1, y1] en points, origine en haut a gauche de la page ; null si l'extraction ne le donne pas"},
+                      "debut": {"type": "integer", "minimum": 0, "description": "position du mot dans le texte du bloc"},
+                      "fin": {"type": "integer", "minimum": 0}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["titre", "page_debut"],
+        "properties": {
+          "titre": {"type": "string"},
+          "page_debut": {"type": "integer", "minimum": 1},
+          "niveau": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "metadonnees": {"type": "object"}
+  }
+}

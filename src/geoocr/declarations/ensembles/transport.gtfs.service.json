@@ -1,0 +1,118 @@
+{
+ "id": "transport.gtfs.service",
+ "titre": "Transport en commun : catalogue et reseaux GTFS de transport.data.gouv.fr (arrets, lignes, traces)",
+ "nature": "source",
+ "source": {
+  "producteur": "Autorites organisatrices de la mobilite (via transport.data.gouv.fr)",
+  "acces": {
+   "type": "service",
+   "url": "https://transport.data.gouv.fr/api",
+   "cache": null,
+   "regles": [
+    "catalogue /api/datasets (un appel, cache) ; territoire declare par jeu : covered_area (commune, epci, departement, region, pays)",
+    "un reseau GTFS n'est acquis que pour un document qui lit un motif de transport, reduit puis garde en cache",
+    "licence par jeu (lov2, odc-odbl) gardee sur chaque fait ; ODbL : partage a l'identique des bases derivees"
+   ]
+  },
+  "licence": "variable par jeu (Licence Ouverte 2.0 ou ODbL)",
+  "licence_releve": {
+   "relevee": true,
+   "preuve": "https://transport.data.gouv.fr/api/datasets",
+   "lu_le": "2026-12-19",
+   "note": "licence lue par jeu dans le catalogue (champ licence : lov2 = Licence Ouverte 2.0, odc-odbl = ODbL)"
+  },
+  "rythme": "continu",
+  "detection": {
+   "type": "millesime",
+   "valeur": "service:2026-12"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "ressource:stop_id / ressource:route_id",
+  "espace": "transport-data-gouv:gtfs",
+  "pivots": [],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "stop_name",
+   "role": "principal"
+  },
+  {
+   "champ": "route_short_name",
+   "role": "numero"
+  }
+ ],
+ "classes": [],
+ "geometrie": {
+  "type": "selon_requete",
+  "acces": "direct"
+ },
+ "operations": [
+  "compter",
+  "echantillonner",
+  "resoudre"
+ ],
+ "interrogation": {
+  "protocole": "rest",
+  "url": "https://transport.data.gouv.fr/api",
+  "debit_par_s": 2,
+  "delai_s": 120,
+  "cles": [
+   {
+    "cle_service": "covered_area.insee",
+    "notre_cle": "territoire (insee:commune, siren:epci, departement, region)",
+    "operateurs": [
+     "="
+    ]
+   },
+   {
+    "cle_service": "stop_name",
+    "notre_cle": "nom (cle sans mots generiques : metro, gare, station, articles)",
+    "operateurs": [
+     "= apres normalisation"
+    ]
+   },
+   {
+    "cle_service": "route_short_name + route_type",
+    "notre_cle": "numero et mode de ligne",
+    "operateurs": [
+     "= sans la lettre du mode"
+    ]
+   }
+  ],
+  "requetes": {
+   "arrets_emprise": {
+    "but": "arrets publies dans une emprise (tous reseaux)",
+    "chemin": "/gtfs-stops",
+    "parametres": {
+     "south": "{lat_min}",
+     "north": "{lat_max}",
+     "west": "{lon_min}",
+     "east": "{lon_max}"
+    },
+    "resultat": "liste",
+    "lit": {
+     "liste": "features",
+     "champs": {
+      "nom": "properties.stop_name",
+      "id": "properties.stop_id",
+      "reseau": "properties.dataset_title",
+      "lon": "geometry.coordinates.0",
+      "lat": "geometry.coordinates.1"
+     }
+    }
+   }
+  }
+ },
+ "tables": {
+  ".cles": {
+   "cle": "cle_service",
+   "role": "attribut",
+   "de": "geomind:service",
+   "espace": "geomind:cle_de_service"
+  }
+ }
+}

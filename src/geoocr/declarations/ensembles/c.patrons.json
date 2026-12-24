@@ -1,0 +1,26 @@
+{
+ "id": "c.patrons",
+ "titre": "Patrons de lecture de la premiere passe (compose, contexte, gabarit) et leurs enchainements, plan de recherche par patron : apprend les cles de lecture (c.cles_de_lecture), seul lecteur de c.convergence",
+ "nature": "savoir",
+ "savoir": {
+  "tables": [
+   ""
+  ],
+  "produit_par": "chaine de lecture d'un espace (ecrire_espace.py)",
+  "publication": "geomind_pilote.py publier, lance dans l'espace (GEOMIND_ESPACE)",
+  "regles": [
+   "patrons"
+  ]
+ },
+ "identite": {
+  "cle": "famille,signature",
+  "espace": "geomind:patron"
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "chercher"
+ ]
+}

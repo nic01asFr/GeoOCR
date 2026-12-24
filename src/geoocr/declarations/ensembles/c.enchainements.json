@@ -1,0 +1,26 @@
+{
+ "id": "c.enchainements",
+ "titre": "Ce qu'annonce chaque enchainement de motifs (n-grammes des formes de passage) et chaque contexte de lieu : roles des lieux couverts, role des passages qui le portent ; appris sur c.sequences, sans identifiant de document",
+ "nature": "savoir",
+ "savoir": {
+  "tables": [
+   ""
+  ],
+  "produit_par": "chaine de lecture d'un espace (ecrire_espace.py)",
+  "publication": "geomind_pilote.py publier, lance dans l'espace (GEOMIND_ESPACE)",
+  "regles": [
+   "sequences"
+  ]
+ },
+ "identite": {
+  "cle": "nature,enchainement",
+  "espace": "geomind:enchainement"
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "chercher"
+ ]
+}

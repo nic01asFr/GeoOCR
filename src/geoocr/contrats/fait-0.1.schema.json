@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geoocr:contrat:fait/0.1",
+  "title": "fait 0.1 : ce qu'une source dit d'une cible",
+  "description": "Tronc commun de decrire (ce qu'il y a en un lieu) et de lire (ce qu'un document dit d'un lieu). Correspond champ a champ au Fact de l'ancien Geomind : predicate -> predicat, value.label/code/extras -> valeur.libelle/code/complements, source.referential/millesime/authority/license -> source.referentiel/millesime/autorite/licence, validity -> validite. Un geofact (geofact/0.2) est un fait lu dans un document : il reprend ces champs a l'identique et y ajoute l'ancrage et les roles.",
+  "type": "object",
+  "required": ["contrat", "cible", "predicat", "valeur", "source", "validite", "confiance", "statut", "methode", "provenance"],
+  "properties": {
+    "contrat": {"type": "string", "description": "identifiant du contrat de l'enregistrement (fait/0.1, geofact/0.2...)"},
+    "cible": {"$ref": "#/$defs/cible"},
+    "predicat": {"type": "string", "minLength": 1, "description": "ce qui est dit de la cible (commune, zonage_plu, document_etudie...)"},
+    "valeur": {"$ref": "#/$defs/valeur"},
+    "geometrie": {"$ref": "#/$defs/geometrie"},
+    "source": {"$ref": "#/$defs/source"},
+    "validite": {"$ref": "#/$defs/validite"},
+    "confiance": {"type": "number", "minimum": 0, "maximum": 1},
+    "statut": {"enum": ["verifie", "presomption_haute", "presomption", "presomption_basse", "a_verifier", "exclu"],
+               "description": "vocabulaire de Strate ; verifie est reserve a une verification contre la source officielle ou a un jugement"},
+    "couche": {"type": ["string", "null"], "description": "couche de lecture (decrire : risques, urbanisme... ; lire : couche de carte principale, secondaire)"},
+    "methode": {"enum": ["compile", "interroge", "lu"],
+                "description": "compile : referentiel compile localement ; interroge : service distant ; lu : lu dans un document"},
+    "provenance": {"$ref": "#/$defs/provenance"}
+  },
+  "$defs": {
+    "uri": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*:\\S.*$",
+            "description": "identifiant prefixe par son referentiel (adminexpress-cog:commune:83126, ign-bdtopo:objet:..., sandre:masse_eau:...). Limite connue : les voies BAN sans code et certains objets nommes portent leur nom dans l'identifiant (ban:voie:83126|corniche michel pacha), espaces compris"},
+    "cible": {
+      "type": "object",
+      "required": ["uri", "referentiel", "code"],
+      "properties": {
+        "uri": {"$ref": "#/$defs/uri"},
+        "referentiel": {"type": "string", "description": "referentiel de lecture (insee:commune, ign:bdtopo, ban, zonage:inpn...)"},
+        "code": {"type": "string", "description": "code natif dans le referentiel"},
+        "type": {"type": ["string", "null"], "description": "commune, departement, region, epci, objet, point..."},
+        "nature": {"type": ["string", "null"], "description": "classe de l'objet (toponymie:<classe BD TOPO>, ban:voie, route:pr...)"},
+        "libelle": {"type": ["string", "null"]},
+        "centroide": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "[lon, lat] EPSG:4326"},
+        "emprise": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "[ouest, sud, est, nord] EPSG:4326"},
+        "communes": {"type": "array", "items": {"type": "string"}, "description": "codes INSEE de rattachement"},
+        "facettes": {"type": "array", "items": {"$ref": "#/$defs/uri"}, "description": "autres identites du meme lieu (meme_lieu)"}
+      }
+    },
+    "valeur": {
+      "type": "object",
+      "properties": {
+        "libelle": {"type": ["string", "null"]},
+        "code": {"type": ["string", "null"]},
+        "uri": {"type": ["string", "null"]},
+        "complements": {"type": "object"}
+      }
+    },
+    "geometrie": {
+      "type": ["object", "null"],
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["Point", "MultiPoint", "LineString", "MultiLineString", "Polygon", "MultiPolygon", "GeometryCollection"]},
+        "coordinates": {"type": "array"},
+        "geometries": {"type": "array"}
+      },
+      "description": "GeoJSON EPSG:4326, simplifiee ; absente quand l'export la range une fois par lieu (lieux.geojson.gz)"
+    },
+    "source": {
+      "type": "object",
+      "required": ["referentiel"],
+      "properties": {
+        "referentiel": {"type": "string", "description": "referentiel ou corpus d'ou vient le fait"},
+        "millesime": {"type": ["string", "null"]},
+        "autorite": {"type": ["string", "null"]},
+        "licence": {"type": ["string", "null"]},
+        "adresse": {"type": ["string", "null"]}
+      }
+    },
+    "validite": {
+      "type": "object",
+      "properties": {
+        "debut": {"type": ["string", "null"]},
+        "fin": {"type": ["string", "null"]}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["moteur"],
+      "properties": {
+        "moteur": {"type": "string", "description": "geoocr <version du package>"},
+        "version": {"type": ["string", "null"], "description": "empreinte du code et des regles qui ont produit l'enregistrement"},
+        "donnees": {"type": "object", "description": "versions des paquets de donnees ou des referentiels interroges"}
+      }
+    }
+  }
+}

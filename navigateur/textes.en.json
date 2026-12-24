@@ -1,0 +1,218 @@
+{
+ "html": [
+  [
+   "GeoOCR : les lieux d'un document sur une carte",
+   "GeoOCR: the places in a document, on a map"
+  ],
+  [
+   "GeoOCR lit un document dans le navigateur et montre, page par page, les lieux cités sur une carte. Le document n'est jamais envoyé.",
+   "GeoOCR reads a document in the browser and shows, page by page, the places it mentions on a map. The document is never sent."
+  ],
+  [
+   "Aller au document et à ses lieux",
+   "Skip to the document and its places"
+  ],
+  [
+   "libelle=\"Exporter\"",
+   "libelle=\"Export\""
+  ],
+  [
+   "Lieux (GeoJSON)",
+   "Places (GeoJSON)"
+  ],
+  [
+   "Faits et passages (JSON Lines)",
+   "Facts and passages (JSON Lines)"
+  ],
+  [
+   "Scène de carte (JSON)",
+   "Map scene (JSON)"
+  ],
+  [
+   "Lire un autre document",
+   "Read another document"
+  ],
+  [
+   "Lire un document avec sa carte sous les yeux",
+   "Read a document with its map in view"
+  ],
+  [
+   "Chaque lieu cité est reconnu dans le texte et placé sur la carte. En tournant les pages, la carte suit.",
+   "Every place mentioned is recognised in the text and shown on the map. As the pages turn, the map follows."
+  ],
+  [
+   "Déposer un document ici",
+   "Drop a document here"
+  ],
+  [
+   "PDF avec texte, ou texte simple (.txt, .md), en français.",
+   "PDF with text, or plain text (.txt, .md). GeoOCR reads documents written in French, about places in France."
+  ],
+  [
+   "Choisir un fichier",
+   "Choose a file"
+  ],
+  [
+   "Essayer avec un exemple",
+   "Try an example"
+  ],
+  [
+   "Une minute environ pour un premier document de quelques pages, moins pour les suivants.",
+   "About a minute for a first document of a few pages, less for the next ones."
+  ],
+  [
+   "Le document reste dans le navigateur : il est lu sur l'ordinateur, jamais envoyé. Certains noms lus (route, lieu, organisme) sont recherchés auprès de services publics, comme l'IGN et l'annuaire des entreprises.",
+   "The document stays in the browser: it is read on the computer and never sent. Some of the names it contains (road, place, organisation) are looked up in public services, such as IGN and the French company directory."
+  ],
+  [
+   "Sources des données et licences",
+   "Data sources and licences"
+  ],
+  [
+   "Lieux et tracés : IGN (BD TOPO, ADMIN EXPRESS), INSEE, DINUM (Base Adresse Nationale, API Géo, services publics), PatriNat (OFB, MNHN) pour les zonages de nature, Sandre (OFB) pour l'eau, sous Licence Ouverte 2.0. Transports : autorités organisatrices, par transport.data.gouv.fr, sous Licence Ouverte 2.0 ou ODbL 1.0 selon le réseau. Classes d'objets : id-tagging-schema (OpenStreetMap), licence ISC. Données adaptées par GeoOCR.",
+   "Places and shapes: IGN (BD TOPO, ADMIN EXPRESS), INSEE, DINUM (Base Adresse Nationale, API Géo, public services), PatriNat (OFB, MNHN) for nature areas, Sandre (OFB) for water, under Licence Ouverte 2.0. Transport: transport authorities, through transport.data.gouv.fr, under Licence Ouverte 2.0 or ODbL 1.0 depending on the network. Object classes: id-tagging-schema (OpenStreetMap), ISC licence. Data adapted by GeoOCR."
+  ],
+  [
+   "GeoOCR est distribué sous",
+   "GeoOCR is distributed under the"
+  ],
+  [
+   "licence EUPL 1.2",
+   "EUPL 1.2 licence"
+  ],
+  [
+   "À gauche, un texte dont les lieux sont surlignés ; à droite, la carte de ces lieux autour d'Aubagne.",
+   "On the left, a text with its places highlighted; on the right, the map of these places around Aubagne."
+  ],
+  [
+   "L'exemple, une fois lu : un mot surligné éclaire son lieu sur la carte, et inversement.",
+   "The example, once read: a highlighted word lights up its place on the map, and the other way round."
+  ],
+  [
+   "aria-label=\"Document et lieux\"",
+   "aria-label=\"Document and places\""
+  ],
+  [
+   "Affichage du volet",
+   "Panel view"
+  ],
+  [
+   "[\"lieux\",\"Lieux\"]",
+   "[\"lieux\",\"Places\"]"
+  ],
+  [
+   "Pages du document",
+   "Document pages"
+  ],
+  [
+   "Page précédente",
+   "Previous page"
+  ],
+  [
+   "Page suivante",
+   "Next page"
+  ],
+  [
+   "Double page",
+   "Two pages"
+  ],
+  [
+   "La carte suit la page",
+   "Map follows the page"
+  ],
+  [
+   "Document, flèches gauche et droite pour changer de page",
+   "Document, left and right arrows to change page"
+  ],
+  [
+   "Chercher un lieu ou un mot des passages",
+   "Search for a place or a word in the passages"
+  ],
+  [
+   "Couleurs de la carte et filtre par famille de lieux",
+   "Map colours and filter by type of place"
+  ],
+  [
+   "Tout afficher",
+   "Show all"
+  ],
+  [
+   "Largeur du document",
+   "Width of the document"
+  ],
+  [
+   "Carte des lieux du document",
+   "Map of the places in the document"
+  ]
+ ],
+ "page": {
+  "lieu": "place",
+  "lieux": "places",
+  "lieu lu": "place read",
+  "lieux lus": "places read",
+  "passage": "passage",
+  "passages": "passages",
+  "Communes et territoires": "Municipalities and territories",
+  "Quartiers, lieux-dits et zones": "Districts, localities and areas",
+  "Rues, routes et transports": "Streets, roads and transport",
+  "Eau": "Water",
+  "Ouvrages et bâtiments": "Structures and buildings",
+  "Espaces naturels": "Natural areas",
+  "Autres lieux": "Other places",
+  "Territoire étudié": "Study area",
+  "Lieux du projet": "Project places",
+  "Lieu du projet": "Project place",
+  "Autres lieux cités": "Other places mentioned",
+  "Lieu cité": "Place mentioned",
+  "Préparer le moteur de lecture": "Prepare the reading engine",
+  "Lire le texte et reconnaître les lieux": "Read the text and recognise places",
+  "Tracer les lieux": "Draw the places",
+  "Afficher la carte": "Show the map",
+  "Ce document ne contient pas de texte lisible": "This document has no readable text",
+  "C'est sans doute un scan. Cette page ne reconnaît pas les caractères d'une image : il lui faut un PDF dont le texte se sélectionne.": "It is probably a scan. This page does not recognise characters in an image: it needs a PDF whose text can be selected.",
+  "La lecture n'a pas abouti": "The document could not be read",
+  "Le document n'a pas été modifié. Un nouvel essai ou un autre fichier peut suffire. Détail : {0}": "The document has not been changed. Another attempt or another file may work. Detail: {0}",
+  "{0} : lieux lus par GeoOCR": "{0}: places read by GeoOCR",
+  "Territoire étudié : {0}.": "Study area: {0}.",
+  "À vérifier : {0}.": "To check: {0}.",
+  "Pages à relire : {0} sur {1}": "Pages to review: {0} of {1}",
+  "Le texte y est absent ou illisible, des lieux peuvent manquer : p. {0}.": "Their text is missing or unreadable, so places may be missing: p. {0}.",
+  "Secteur du document": "Section of the document",
+  "Tout le document": "Whole document",
+  "{0} sur {1}": "{0} of {1}",
+  "à vérifier": "to check",
+  "non tracé": "not drawn",
+  "Aucun lieu ne correspond": "No matching place",
+  "Un autre secteur, un autre mot ou « Tout afficher » en montrera davantage.": "Another section, another word or “Show all” will show more.",
+  "Aucun lieu reconnu": "No place recognised",
+  "Ce document ne cite pas de lieu que les référentiels permettent de situer.": "This document mentions no place that the reference data can locate.",
+  "Retour à la liste": "Back to the list",
+  "Emplacement à vérifier": "Location to check",
+  "Le texte ne suffit pas à trancher : ce lieu peut être un homonyme.": "The text is not enough to decide: this may be another place with the same name.",
+  "Type": "Type",
+  "Rôle": "Role",
+  "Référence": "Reference",
+  "Ce lieu est trop vaste pour être tracé sur la carte.": "This place is too large to be drawn on the map.",
+  "Page {0} : voir dans le document": "Page {0}: see in the document",
+  "Page {0}": "Page {0}",
+  "Sans page": "No page",
+  "sur {0}": "of {0}",
+  "Sur ces deux pages : {0}": "On these two pages: {0}",
+  "Sur cette page : {0}": "On this page: {0}",
+  "Aucun lieu sur ces deux pages": "No place on these two pages",
+  "Aucun lieu sur cette page": "No place on this page",
+  "Territoires cités": "Territories mentioned",
+  "Zones et bâtiments": "Areas and buildings",
+  "Rues, routes et cours d'eau": "Streets, roads and rivers",
+  "Lieux ponctuels": "Point places",
+  "Pages": "Pages",
+  "Tous ses passages": "All its passages",
+  "Réessayer": "Try again",
+  "La carte ne s'est pas affichée": "The map did not load",
+  "La liste des lieux et les passages restent consultables.": "The list of places and the passages are still available.",
+  "Ce navigateur ne peut pas lire de document ici": "This browser cannot read documents here",
+  "Cette page demande une version récente de Chrome ou d'Edge, sur ordinateur.": "This page needs a recent version of Chrome or Edge, on a computer.",
+  "Exemple.txt": "Example.txt",
+  "Repères des petits objets": "Markers for small features"
+ }
+}

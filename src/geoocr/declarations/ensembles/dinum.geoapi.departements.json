@@ -1,0 +1,47 @@
+{
+ "id": "dinum.geoapi.departements",
+ "titre": "API Decoupage administratif : departements",
+ "nature": "source",
+ "source": {
+  "producteur": "DINUM / INSEE",
+  "acces": {
+   "type": "fichier",
+   "url": "https://geo.api.gouv.fr/departements",
+   "cache": "sources/geo_departements.json",
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "rythme": "annuel",
+  "detection": {
+   "type": "empreinte"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "code",
+  "espace": "insee:departement",
+  "pivots": [
+   {
+    "espace": "insee:region",
+    "champ": "codeRegion"
+   }
+  ],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "nom",
+   "role": "principal"
+  }
+ ],
+ "classes": [],
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre",
+  "relier"
+ ]
+}

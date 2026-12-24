@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr" data-pack="maison">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoOCR : les lieux d'un document sur une carte</title>
+<meta name="description" content="GeoOCR lit un document dans le navigateur et montre, page par page, les lieux cités sur une carte. Le document n'est jamais envoyé.">
+<!-- publication -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="maison/maison.css">
+<link rel="stylesheet" href="carte.css">
+<script type="module" src="carte.js"></script>
+</head>
+<body>
+<a class="evitement" href="#volet">Aller au document et à ses lieux</a>
+<header>
+  <strong class="nom"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="1.5" fill="var(--marque-coin)"/><rect x="11" y="1" width="8" height="8" rx="1.5" fill="var(--marque-principale)"/><rect x="1" y="11" width="8" height="8" rx="1.5" fill="var(--marque-principale)"/><rect x="11" y="11" width="8" height="8" rx="1.5" fill="var(--marque-principale)" opacity=".55"/></svg>GeoOCR</strong>
+  <p id="titre"></p>
+  <nav id="site" aria-label="Site"><!-- liens --></nav>
+  <div id="outils" hidden>
+    <m-menu id="exporter" libelle="Exporter" variante="secondaire" aligne="droite">
+      <m-item valeur="lieux">Lieux (GeoJSON)</m-item>
+      <m-item valeur="faits">Faits et passages (JSON Lines)</m-item>
+      <m-item valeur="scene">Scène de carte (JSON)</m-item>
+    </m-menu>
+    <m-bouton id="autre" variante="secondaire">Lire un autre document</m-bouton>
+  </div>
+</header>
+<main>
+  <section id="accueil" aria-labelledby="promesse">
+    <div id="colonne">
+      <div id="message"></div>
+      <h1 id="promesse">Lire un document avec sa carte sous les yeux</h1>
+      <p class="chapo">Chaque lieu cité est reconnu dans le texte et placé sur la carte. En tournant les pages, la carte suit.</p>
+      <div id="depot">
+        <h2>Déposer un document ici</h2>
+        <p>PDF avec texte, ou texte simple (.txt, .md), en français.</p>
+        <div class="actions"><m-bouton id="choisir">Choisir un fichier</m-bouton><m-bouton id="exemple" variante="secondaire">Essayer avec un exemple</m-bouton></div>
+        <input id="fichier" type="file" accept=".pdf,.txt,.md" hidden>
+      </div>
+      <div id="suivi" hidden>
+        <h2 id="suivi-nom"></h2>
+        <div id="etapes"></div>
+        <p class="note"><span id="chrono">0 s</span>. Une minute environ pour un premier document de quelques pages, moins pour les suivants.</p>
+      </div>
+      <p class="note">Le document reste dans le navigateur : il est lu sur l'ordinateur, jamais envoyé. Certains noms lus (route, lieu, organisme) sont recherchés auprès de services publics, comme l'IGN et l'annuaire des entreprises.</p>
+      <details class="note"><summary>Sources des données et licences</summary>
+        <p>Lieux et tracés : IGN (BD TOPO, ADMIN EXPRESS), INSEE, DINUM (Base Adresse Nationale, API Géo, services publics), PatriNat (OFB, MNHN) pour les zonages de nature, Sandre (OFB) pour l'eau, sous Licence Ouverte 2.0. Transports : autorités organisatrices, par transport.data.gouv.fr, sous Licence Ouverte 2.0 ou ODbL 1.0 selon le réseau. Classes d'objets : id-tagging-schema (OpenStreetMap), licence ISC. Données adaptées par GeoOCR.</p>
+        <p>GeoOCR est distribué sous <a href="LICENSE.txt">licence EUPL 1.2</a>.</p>
+      </details>
+    </div>
+    <figure id="apercu">
+      <picture><source srcset="apercu-sombre.png" media="(prefers-color-scheme: dark)"><img src="apercu.png" width="1200" height="750" alt="À gauche, un texte dont les lieux sont surlignés ; à droite, la carte de ces lieux autour d'Aubagne."></picture>
+      <figcaption class="note">L'exemple, une fois lu : un mot surligné éclaire son lieu sur la carte, et inversement.</figcaption>
+    </figure>
+  </section>
+  <section id="resultat" hidden>
+    <aside id="volet" tabindex="-1" aria-label="Document et lieux">
+      <div id="barre">
+        <m-segment id="vue" libelle="Affichage du volet" options='[["document","Document"],["lieux","Lieux"]]' valeur="document"></m-segment>
+        <div id="tourner" role="group" aria-label="Pages du document">
+          <m-bouton id="precedente" variante="secondaire" taille="petit"><span class="m-sr">Page précédente</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></m-bouton>
+          <label id="numero"><span>Page</span><input id="aller" class="m-saisie" type="number" min="1" inputmode="numeric"><span id="total"></span></label>
+          <m-bouton id="suivante" variante="secondaire" taille="petit"><span class="m-sr">Page suivante</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></m-bouton>
+        </div>
+        <m-bascule id="double" libelle="Double page"></m-bascule>
+      </div>
+      <div id="vue-document">
+        <div id="feuilles" tabindex="0" role="region" aria-label="Document, flèches gauche et droite pour changer de page"></div>
+        <section id="de-la-page" aria-labelledby="pages"><div class="ligne"><h2 id="pages" role="status"></h2><m-bascule id="suivre" libelle="La carte suit la page" active></m-bascule></div><div id="etiquettes"></div></section>
+      </div>
+      <div id="vue-liste" hidden>
+        <p id="resume"></p>
+        <div id="illisibles"></div>
+        <div id="filtres">
+          <div id="zone-secteur"></div>
+          <m-champ id="cherche" type="search" libelle="Chercher un lieu ou un mot des passages"></m-champ>
+          <div id="familles" role="group" aria-label="Couleurs de la carte et filtre par famille de lieux"></div>
+          <div class="ligne"><p id="compte" role="status"></p><m-bouton id="effacer" variante="discret" taille="petit" hidden>Tout afficher</m-bouton></div>
+        </div>
+        <div id="liste"></div>
+      </div>
+      <div id="vue-fiche" hidden></div>
+    </aside>
+    <div id="separateur" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="volet" aria-label="Largeur du document" aria-valuemin="30" aria-valuemax="75" aria-valuenow="54"></div>
+    <div id="carte"><iframe id="cadre" title="Carte des lieux du document" allow="fullscreen"></iframe><div id="carte-message"></div></div>
+  </section>
+</main>
+</body>
+</html>

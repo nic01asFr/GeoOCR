@@ -1,0 +1,149 @@
+{
+ "id": "insee.sirene.service",
+ "titre": "SIRENE interrogee par l'API Recherche d'entreprises : organismes, dont services publics",
+ "nature": "source",
+ "source": {
+  "producteur": "DINUM / INSEE",
+  "acces": {
+   "type": "service",
+   "url": "https://recherche-entreprises.api.gouv.fr",
+   "cache": null,
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "licence_releve": {
+   "relevee": false,
+   "preuve": null,
+   "lu_le": null,
+   "note": "base SIRENE diffusee en licence ouverte par l'INSEE ; a relever sur le jeu publie (preuve et date)"
+  },
+  "rythme": "continu",
+  "detection": {
+   "type": "millesime",
+   "valeur": "service:2026-12"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "siren",
+  "espace": "insee:siren",
+  "pivots": [
+   {
+    "espace": "insee:commune",
+    "champ": "siege.commune"
+   }
+  ],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "nom_complet",
+   "role": "principal"
+  }
+ ],
+ "classes": [],
+ "geometrie": {
+  "type": "selon_requete",
+  "acces": "direct"
+ },
+ "operations": [
+  "compter",
+  "echantillonner",
+  "resoudre"
+ ],
+ "interrogation": {
+  "protocole": "rest",
+  "url": "https://recherche-entreprises.api.gouv.fr",
+  "debit_par_s": 5,
+  "delai_s": 30,
+  "page_max": 25,
+  "cles": [
+   {
+    "cle_service": "q",
+    "notre_cle": "nom",
+    "operateurs": [
+     "recherche plein texte (denomination, sigle, adresse)"
+    ]
+   },
+   {
+    "cle_service": "est_service_public",
+    "notre_cle": "classe (organisme public)",
+    "operateurs": [
+     "="
+    ],
+    "lecture": "a poser pour les organismes du corpus : un sigle rend d'abord des SCI homonymes (categorie 6540), l'organisme public est en 7389"
+   },
+   {
+    "cle_service": "nature_juridique",
+    "notre_cle": "nature (categorie juridique INSEE)",
+    "operateurs": [
+     "dans"
+    ]
+   },
+   {
+    "cle_service": "departement, code_postal, code_commune",
+    "notre_cle": "territoire",
+    "operateurs": [
+     "="
+    ]
+   },
+   {
+    "cle_service": "siren",
+    "notre_cle": "identifiant.insee:siren"
+   }
+  ],
+  "requetes": {
+   "compter_tete_organisme": {
+    "but": "nombre de services publics dont le nom contient une tete (direction, agence)",
+    "chemin": "/search",
+    "parametres": {
+     "q": "{tete}",
+     "est_service_public": "true",
+     "per_page": "25"
+    },
+    "resultat": "liste",
+    "lit": {
+     "total": "total_results",
+     "liste": "results",
+     "champs": {
+      "nom": "nom_complet",
+      "id": "siren",
+      "nature": "nature_juridique",
+      "insee": "siege.commune",
+      "sigle": "sigle"
+     }
+    }
+   },
+   "resoudre_organisme": {
+    "but": "organisme par son nom, dans un departement si donne",
+    "chemin": "/search",
+    "parametres": {
+     "q": "{nom}",
+     "departement": "?{dep}",
+     "est_service_public": "?{service_public}",
+     "per_page": "5"
+    },
+    "resultat": "liste",
+    "lit": {
+     "total": "total_results",
+     "liste": "results",
+     "champs": {
+      "nom": "nom_complet",
+      "id": "siren",
+      "nature": "nature_juridique",
+      "insee": "siege.commune"
+     }
+    }
+   }
+  }
+ },
+ "tables": {
+  ".cles": {
+   "cle": "cle_service",
+   "role": "attribut",
+   "de": "geomind:service",
+   "espace": "geomind:cle_de_service"
+  }
+ }
+}

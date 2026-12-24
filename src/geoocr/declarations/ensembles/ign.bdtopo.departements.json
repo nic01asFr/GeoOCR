@@ -1,0 +1,44 @@
+{
+ "id": "ign.bdtopo.departements",
+ "titre": "BD TOPO : communes (limites), EPCI et toponymie, acquis departement par departement a la demande",
+ "nature": "source",
+ "source": {
+  "producteur": "IGN",
+  "acces": {
+   "type": "fichier",
+   "url": "https://data.geopf.fr/wfs/ows BDTOPO_V3:commune, BDTOPO_V3:epci, BDTOPO_V3:toponymie",
+   "cache": "cache/departements",
+   "regles": [
+    "BBOX en EPSG:4326 (jamais de BBOX en CQL)",
+    "SORTBY sur la cle des que l'on pagine",
+    "tuiles de 1 degre au plus",
+    "relance avec attente (retry-after)"
+   ]
+  },
+  "licence": "Licence Ouverte 2.0",
+  "rythme": "trimestriel",
+  "detection": {
+   "type": "empreinte",
+   "motif": "cache/departements/*/acquis.json"
+  },
+  "precision_m": 50,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "departement",
+  "espace": "insee:departement",
+  "pivots": [],
+  "validite": {}
+ },
+ "noms": [],
+ "classes": [],
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre",
+  "relier"
+ ],
+ "note": "sources_departements.py : communes et EPCI par filtre attributaire, toponymie par tuiles BBOX decoupees sur l'union des communes ; precision declaree : point de placement d'un toponyme (les limites de communes sont a 5 m). Un departement n'est acquis que si le territoire d'un document le demande"
+}

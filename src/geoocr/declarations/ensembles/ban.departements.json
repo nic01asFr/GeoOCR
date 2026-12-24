@@ -1,0 +1,39 @@
+{
+ "id": "ban.departements",
+ "titre": "Base Adresse Nationale : index des voies, lieux-dits et anciennes communes, par departement",
+ "nature": "source",
+ "source": {
+  "producteur": "DINUM / IGN / communes",
+  "acces": {
+   "type": "fichier",
+   "url": "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-{departement}.csv.gz",
+   "cache": "cache/departements",
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "rythme": "quotidien",
+  "detection": {
+   "type": "empreinte",
+   "motif": "cache/departements/*/acquis.json"
+  },
+  "precision_m": 10,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "departement",
+  "espace": "insee:departement",
+  "pivots": [],
+  "validite": {}
+ },
+ "noms": [],
+ "classes": [],
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre",
+  "relier"
+ ],
+ "note": "l'adressier brut n'est pas garde : position mediane des adresses de chaque voie et lieu-dit"
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geoocr:contrat:savoir/0.1",
+  "title": "savoir 0.1 : ce qu'un espace a appris de son corpus, publie sans rien de ses documents",
+  "description": "Une ligne d'un ensemble de savoirs (cles de lecture, patrons, grammaire interrogee, enchainements), publiee par un client ou fusionnee entre clients (savoirs.py). Un savoir ne porte ni identifiant de document, ni passage, ni texte long ; il ne se publie que s'il s'appuie sur au moins documents_min documents distincts (regle du manifeste).",
+  "type": "object",
+  "required": ["contrat", "ensemble", "cle", "valeur", "attributs", "comptes", "statut", "clients"],
+  "properties": {
+    "contrat": {"const": "savoir/0.1"},
+    "ensemble": {"enum": ["c.cles_de_lecture", "c.grammaire_interrogee", "c.enchainements", "c.patrons"]},
+    "cle": {"type": "object", "description": "ce qui identifie le savoir d'un client a l'autre (ex. tete et connecteur d'une cle de lecture)"},
+    "valeur": {"type": "object", "description": "ce que le savoir affirme (ex. la classe annoncee) ; deux clients dont les valeurs different se contredisent"},
+    "attributs": {"type": "object", "description": "les autres colonnes de la table de l'ensemble, hors colonnes tirees des services"},
+    "comptes": {"$ref": "#/$defs/comptes"},
+    "statut": {"enum": ["publie", "fusionne", "a_juger", "tranche", "regle_declaree"],
+               "description": "publie : un seul client ; fusionne : comptes additionnes de plusieurs clients ; a_juger : des clients se contredisent, le savoir n'est pas applique ; tranche : une personne a choisi la valeur d'un client, le savoir est applique avec les comptes des clients de cette valeur ; regle_declaree : une regle declaree fixe ce savoir, il n'est pas applique"},
+    "raison": {"type": "string", "description": "pourquoi le savoir n'est pas applique (a_juger, regle_declaree)"},
+    "clients": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["client", "valeur", "comptes"],
+        "properties": {
+          "client": {"type": "string", "description": "l'espace qui a appris ce savoir"},
+          "valeur": {"type": "object"},
+          "comptes": {"$ref": "#/$defs/comptes"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "comptes": {
+      "type": "object",
+      "required": ["documents", "occurrences", "accords", "desaccords"],
+      "properties": {
+        "documents": {"type": "integer", "minimum": 0, "description": "documents distincts ou le savoir a ete vu"},
+        "occurrences": {"type": "integer", "minimum": 0},
+        "accords": {"type": "integer", "minimum": 0, "description": "jugements des personnes qui le confirment (lieu juge juste)"},
+        "desaccords": {"type": "integer", "minimum": 0, "description": "jugements des personnes qui le contredisent (lieu juge faux)"}
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "c.communes_france",
+ "titre": "Communes de France : COG uni aux populations",
+ "nature": "composition",
+ "composition": {
+  "operateur": "unir",
+  "entrees": [
+   "insee.cog.communes",
+   "dinum.geoapi.communes"
+  ],
+  "parametres": {
+   "identite": [
+    "pivot:insee:commune"
+   ]
+  },
+  "regles": [],
+  "registres": []
+ },
+ "identite": {
+  "cle": "typecom,code",
+  "espace": "insee:commune",
+  "pivots": [],
+  "validite": {}
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre",
+  "relier"
+ ],
+ "noms": [
+  {
+   "champ": "nom",
+   "role": "principal"
+  }
+ ]
+}

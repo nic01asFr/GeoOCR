@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geomind:contrat:geofact/0.1",
+  "title": "geofact 0.1 : ce qu'un document dit d'un lieu, avec sa preuve et son role",
+  "description": "Unite commune aux solutions (geomind, Strate, corpus, Audit_IISR). Un geofact relie un document a une entite d'un referentiel par une mention situee dans un passage. Il porte : l'identite resolue, la preuve, le role du passage, le role du lieu dans le document, la couche de carte, le statut et la confiance. Traductions sans perte : Strate (entity + assertion + source), geomind Fact v0 (extras.preuve, extras.roles), corpus (features + edge_a). Grain : la mention ; la table de regroupement (document, entite) est le grain d'une assertion et d'une feature.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "livrable_id", "passage", "debut", "fin", "motif", "referentiel", "code", "role_passage", "role_lieu", "couche_carte", "statut", "confiance", "citation", "methode", "version"],
+  "properties": {
+    "id": {"type": "string", "description": "empreinte de (document, passage, debut, fin, referentiel, code)"},
+    "livrable_id": {"type": "string", "description": "document source (corpus : livrables.id ; Audit_IISR : pivot_id)"},
+    "passage": {"type": "integer", "description": "passage du document (corpus : chunks.rowid ; Audit_IISR : article/phrase)"},
+    "debut": {"type": "integer", "minimum": 0, "description": "position du debut de la mention dans le passage"},
+    "fin": {"type": "integer", "minimum": 0},
+    "motif": {"type": "string", "description": "forme lue, normalisee"},
+    "categorie": {"type": "string", "description": "categorie de lecture (commune, toponymie:<nature>, ban:voie, territoire:<niveau>...)"},
+    "referentiel": {"enum": ["insee:commune", "insee:departement", "insee:region", "insee:pays", "ign:bdtopo", "ban", "siren:epci"]},
+    "code": {"type": "string", "description": "code natif dans le referentiel (INSEE, cleabs IGN, cle BAN, SIREN)"},
+    "communes": {"type": "string", "description": "communes de rattachement, codes INSEE separes par |"},
+    "candidats": {"type": "string", "description": "toutes les identites possibles, referentiel:code separes par |"},
+    "ambigu": {"type": "boolean", "description": "plusieurs entites distinctes possibles : jamais exporte comme vrai"},
+    "convergence": {"type": "string", "description": "etat de la convergence geomind (commune, confirme, departage...)"},
+    "appuis": {"type": "string", "description": "preuves de convergence (geo:..., nom:...)"},
+    "role_passage": {"type": "string", "description": "c.roles_passages : corps, annexe, legende, sommaire, glossaire, bibliographie, citation, affiliation, edition, visas, considerants, dispositif, signature"},
+    "genre": {"enum": ["rapport", "arrete"]},
+    "role_lieu": {"enum": ["objet_reglemente", "territoire_etude", "site", "mention", "exemple", "enumeration", "contexte", "illustration", "signature", "visa", "affiliation", "citation", "sommaire"]},
+    "raison_role": {"type": "string", "description": "regle qui a decide du role du lieu"},
+    "couche_carte": {"enum": ["principale", "secondaire", "exclue"]},
+    "statut": {"enum": ["presomption_haute", "a_verifier", "exclu"], "description": "vocabulaire de Strate ; verifie est reserve a une verification contre la source officielle ou a un jugement"},
+    "confiance": {"type": "number", "minimum": 0, "maximum": 1, "description": "declaree par statut tant que la precision n'est pas mesuree par strate"},
+    "citation": {"type": "string", "description": "extrait du passage centre sur la mention"},
+    "methode": {"type": "string", "description": "texte_geomind (lecture + convergence) ; autres : arrete_iisr, llm_extract"},
+    "version": {"type": "string", "description": "empreinte du code et des regles qui ont produit le geofact"}
+  },
+  "x-traductions": {
+    "strate": {
+      "entity": {"id": "regle geofacts.identifiants_ecosysteme[referentiel]", "type": "commune | departement | region | pays | objet | voie | epci | document", "referentiel": "adminexpress-cog | ign-bdtopo | ban | banatic | corpus", "code": "code", "geom": "lue a la source (geo.api, gazetteer IGN), jamais inventee"},
+      "assertion": {"sujet": "corpus:document:<livrable_id>", "relation": "regle geofacts.relations_strate[role_lieu]", "objet": "entity.id du lieu", "couche": "donnee", "methode": "texte_geomind", "confidence": "min des preuves retenues", "territoire": "commune de rattachement"},
+      "source": {"corpus": "corpus", "ref_id": "<livrable_id>#<passage>:<debut>-<fin>", "millesime": "millesime du document", "authority": "GeoOCR", "statut": "statut"}
+    },
+    "geomind_fact_v0": {"target": "TargetID(referential, id)", "predicate": "document_<relation>", "value": "label = titre du document, code = livrable_id", "source": "referential corpus", "validity.confidence": "confiance", "value.extras": "role_lieu, role_passage, couche_carte, statut, preuve {passage, debut, fin, citation}"},
+    "corpus": {"features": "feature_id, livrable_id, entity_key, label, type, scale, geometry, source, statut, confidence, role", "edge_a": "feature_id, chunk_id, page, excerpt"}
+  }
+}

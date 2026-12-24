@@ -1,0 +1,42 @@
+{
+ "id": "ign.bdtopo.valeurs_nature",
+ "titre": "BD TOPO : vocabulaire des attributs de nature (valeurs relevees sur un departement echantillon)",
+ "nature": "source",
+ "source": {
+  "producteur": "IGN",
+  "acces": {
+   "type": "fichier",
+   "url": "https://data.geopf.fr/wfs/ows",
+   "cache": "sources/profil_bdtopo_*.json",
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "rythme": "trimestriel",
+  "detection": {
+   "type": "empreinte",
+   "motif": "sources/profil_bdtopo_*.json"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "couche,attribut,valeur",
+  "espace": "ign:nature",
+  "pivots": [],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "valeur",
+   "role": "principal"
+  }
+ ],
+ "classes": [],
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre"
+ ]
+}

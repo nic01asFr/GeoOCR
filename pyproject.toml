@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geoocr"
+version = "0.1.0.dev0"
+description = "Lire les lieux d'un document et les identifier dans les referentiels publics"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "EUPL-1.2"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{ name = "nic01asFr" }]
+keywords = ["geoparsing", "toponyms", "gazetteer", "france"]
+dependencies = [
+    "duckdb>=1.1,<2",
+    "numpy>=2.0",
+    "pandas>=2.2,<3",
+    "geopandas>=1.0",
+    "pyarrow>=16",
+    "pyproj>=3.6",
+    "shapely>=2.0",
+    "scipy>=1.13",
+    "pyahocorasick>=2.1",
+    "h3>=4.0",
+    "jsonschema>=4.20",
+    "requests>=2.31",
+    "pypdf>=4.0",
+    "pdfminer.six>=20231228",
+    "pypdfium2>=4.30",
+    "pillow>=10.0",
+]
+
+[project.urls]
+Source = "https://github.com/nic01asFr/GeoOCR"
+Demo = "https://nic01asfr.github.io/geoocr/"
+
+[project.optional-dependencies]
+service = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+geoocr = "geoocr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+geoocr = ["declarations/*.json", "declarations/**/*.json", "contrats/*.json"]

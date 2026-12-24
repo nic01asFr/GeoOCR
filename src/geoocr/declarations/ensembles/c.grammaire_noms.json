@@ -1,0 +1,55 @@
+{
+ "id": "c.grammaire_noms",
+ "titre": "Grammaire des noms extraite des referentiels : tete de nom, connecteurs, classes et natures liees, motif compile",
+ "nature": "composition",
+ "composition": {
+  "operateur": "deriver",
+  "entrees": [
+   "c.gazetteer",
+   "c.classes",
+   "c.communes_france",
+   "c.territoires_fr"
+  ],
+  "parametres": {},
+  "regles": [
+   "grammaire_noms",
+   "composition",
+   "organismes"
+  ],
+  "registres": []
+ },
+ "identite": {
+  "cle": "tete",
+  "espace": "geomind:tete_de_nom"
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "decrire",
+  "relier"
+ ],
+ "noms": [
+  {
+   "champ": "tete",
+   "role": "principal"
+  }
+ ],
+ "tables": {
+  ".decoupage": {
+   "cle": "referentiel,nom,tete,connecteur,specifique,classe,nature",
+   "role": "arete",
+   "source": {
+    "espace": "geomind:nom_de_referentiel",
+    "champ": "nom"
+   },
+   "cible": {
+    "espace": "geomind:tete_de_nom",
+    "champ": "tete"
+   },
+   "predicat": "a_pour_tete",
+   "lignes_identiques": "une ligne par objet du referentiel de meme nom, classe et nature : a agreger"
+  }
+ }
+}

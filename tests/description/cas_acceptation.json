@@ -1,0 +1,906 @@
+{
+ "origine": "tests d'acceptation des fiches referentials/*.yaml de l'ancien Geomind (adminexpress-cog, ban, bpe, gtfs-france ; puis, en L8b, gpu-urbanisme, georisques, cadastre-parcelle, rge-alti, bdnb, dvf, bd-topo-voirie, sirene), memes cibles ; les attendus volatils (libelles de la BAN, equipements) sont verifies par fragments, comme le faisait son lanceur",
+ "attendus": {
+  "null": "aucun fait de ce predicat",
+  "code": "le premier fait du predicat porte ce code",
+  "libelle": "le premier fait du predicat porte ce libelle",
+  "codes_inclus": "ces codes figurent parmi les faits du predicat",
+  "libelle_contient": "le libelle du premier fait contient ces fragments (casse, accents et ponctuation ignores)",
+  "un_libelle_contient": "le libelle d'un des faits du predicat contient ces fragments",
+  "au_moins": "au moins n faits du predicat"
+ },
+ "cas": [
+  {
+   "description": "Point Notre-Dame -> commune Paris",
+   "source": "adminexpress-cog",
+   "reseau": false,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "commune",
+   "couches": [
+    "admin"
+   ],
+   "attendu": {
+    "code": "75056",
+    "libelle": "Paris"
+   }
+  },
+  {
+   "description": "Point Vincennes -> commune Vincennes",
+   "source": "adminexpress-cog",
+   "reseau": false,
+   "cible": {
+    "type": "point",
+    "lon": 2.4376,
+    "lat": 48.8478
+   },
+   "predicat": "commune",
+   "couches": [
+    "admin"
+   ],
+   "attendu": {
+    "code": "94080",
+    "libelle": "Vincennes"
+   }
+  },
+  {
+   "description": "Point en Mediterranee -> aucune commune",
+   "source": "adminexpress-cog",
+   "reseau": false,
+   "cible": {
+    "type": "point",
+    "lon": 5.0,
+    "lat": 42.0
+   },
+   "predicat": "commune",
+   "couches": [
+    "admin"
+   ],
+   "attendu": null
+  },
+  {
+   "description": "Point Notre-Dame -> departement Paris",
+   "source": "adminexpress-cog",
+   "reseau": false,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "departement",
+   "couches": [
+    "admin"
+   ],
+   "attendu": {
+    "code": "75",
+    "libelle": "Paris"
+   }
+  },
+  {
+   "description": "Point Vincennes -> region Ile-de-France",
+   "source": "adminexpress-cog",
+   "reseau": false,
+   "cible": {
+    "type": "point",
+    "lon": 2.4376,
+    "lat": 48.8478
+   },
+   "predicat": "region",
+   "couches": [
+    "admin"
+   ],
+   "attendu": {
+    "code": "11",
+    "libelle": "Île-de-France"
+   }
+  },
+  {
+   "description": "Point Notre-Dame -> EPCI Metropole du Grand Paris",
+   "source": "adminexpress-cog",
+   "reseau": false,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "epci",
+   "couches": [
+    "admin"
+   ],
+   "attendu": {
+    "code": "200054781",
+    "libelle": "Métropole du Grand Paris"
+   }
+  },
+  {
+   "description": "Emprise Ile de la Cite -> Paris parmi les communes",
+   "source": "adminexpress-cog",
+   "reseau": false,
+   "cible": {
+    "type": "bbox",
+    "min_lon": 2.347,
+    "min_lat": 48.854,
+    "max_lon": 2.358,
+    "max_lat": 48.8585
+   },
+   "predicat": "commune",
+   "couches": [
+    "admin"
+   ],
+   "attendu": {
+    "codes_inclus": [
+     "75056"
+    ]
+   }
+  },
+  {
+   "description": "Polygone Paris et petite couronne -> Metropole du Grand Paris parmi les EPCI",
+   "source": "adminexpress-cog",
+   "reseau": false,
+   "cible": {
+    "type": "polygon",
+    "coordinates": [
+     [
+      [
+       2.3,
+       48.83
+      ],
+      [
+       2.4,
+       48.83
+      ],
+      [
+       2.4,
+       48.9
+      ],
+      [
+       2.3,
+       48.9
+      ],
+      [
+       2.3,
+       48.83
+      ]
+     ]
+    ]
+   },
+   "predicat": "epci",
+   "couches": [
+    "admin"
+   ],
+   "attendu": {
+    "codes_inclus": [
+     "200054781"
+    ]
+   }
+  },
+  {
+   "description": "Emprise autour de Notre-Dame -> au moins un equipement BPE",
+   "source": "bpe",
+   "reseau": false,
+   "cible": {
+    "type": "bbox",
+    "min_lon": 2.35,
+    "min_lat": 48.855,
+    "max_lon": 2.355,
+    "max_lat": 48.858
+   },
+   "predicat": "equipement",
+   "couches": [
+    "economie"
+   ],
+   "attendu": {
+    "au_moins": 1,
+    "codes_inclus": [
+     "B313"
+    ]
+   }
+  },
+  {
+   "description": "Emprise en Mediterranee -> aucun equipement",
+   "source": "bpe",
+   "reseau": false,
+   "cible": {
+    "type": "bbox",
+    "min_lon": 4.99,
+    "min_lat": 41.99,
+    "max_lon": 5.01,
+    "max_lat": 42.01
+   },
+   "predicat": "equipement",
+   "couches": [
+    "economie"
+   ],
+   "attendu": null
+  },
+  {
+   "description": "Emprise de la foret de Paimpont : la BPE 2025 y recense le bourg (mairie, agence postale) ; l'ancien cas attendait null",
+   "source": "bpe",
+   "reseau": false,
+   "ecart": "l'attendu de l'ancien Geomind (aucun equipement) est contredit par la BPE 2025 : l'emprise contient le bourg de Paimpont (35211)",
+   "cible": {
+    "type": "bbox",
+    "min_lon": -2.18,
+    "min_lat": 48.0,
+    "max_lon": -2.14,
+    "max_lat": 48.04
+   },
+   "predicat": "equipement",
+   "couches": [
+    "economie"
+   ],
+   "attendu": {
+    "codes_inclus": [
+     "A129"
+    ]
+   }
+  },
+  {
+   "description": "Point pres de la place de la Victoire (Bordeaux) -> un arret Victoire, a 290 m",
+   "source": "gtfs-france",
+   "reseau": false,
+   "cible": {
+    "type": "point",
+    "lon": -0.5726,
+    "lat": 44.8338
+   },
+   "predicat": "arret_tc",
+   "couches": [
+    "transport"
+   ],
+   "attendu": {
+    "un_libelle_contient": [
+     "victoire"
+    ]
+   }
+  },
+  {
+   "description": "Point gare Saint-Lazare -> arret Saint-Lazare",
+   "source": "gtfs-france",
+   "reseau": false,
+   "cible": {
+    "type": "point",
+    "lon": 2.3247,
+    "lat": 48.8761
+   },
+   "predicat": "arret_tc",
+   "couches": [
+    "transport"
+   ],
+   "attendu": {
+    "libelle_contient": [
+     "saint lazare"
+    ]
+   }
+  },
+  {
+   "description": "Point en Mediterranee -> aucun arret",
+   "source": "gtfs-france",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 5.0,
+    "lat": 42.0
+   },
+   "predicat": "arret_tc",
+   "couches": [
+    "transport"
+   ],
+   "attendu": null
+  },
+  {
+   "description": "Adresse complete -> adresse BAN",
+   "source": "ban",
+   "reseau": true,
+   "geocodage": true,
+   "cible": {
+    "type": "address",
+    "address": "55 rue du Faubourg Saint-Honore 75008 Paris"
+   },
+   "predicat": "adresse",
+   "attendu": {
+    "libelle_contient": [
+     "55 rue du faubourg saint honore",
+     "75008 paris"
+    ]
+   }
+  },
+  {
+   "description": "Hotel de Ville de Paris -> une voie de l'Hotel de Ville, 75004",
+   "source": "ban",
+   "reseau": true,
+   "geocodage": true,
+   "ecart": "la BAN a renomme la place (Place de l'Hotel de Ville-esplanade de la Liberation) : la recherche libre rend desormais la rue",
+   "cible": {
+    "type": "address",
+    "address": "Place de l'Hotel de Ville Paris"
+   },
+   "predicat": "adresse",
+   "attendu": {
+    "libelle_contient": [
+     "hotel de ville",
+     "75004 paris"
+    ]
+   }
+  },
+  {
+   "description": "Adresse inexistante -> aucun fait",
+   "source": "ban",
+   "reseau": true,
+   "geocodage": true,
+   "cible": {
+    "type": "address",
+    "address": "zzzzzzzzz adresse vraiment introuvable 99999"
+   },
+   "predicat": "adresse",
+   "attendu": null
+  },
+  {
+   "description": "Point Notre-Dame -> adresse la plus proche, 75004",
+   "source": "ban",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "adresse_proche",
+   "couches": [
+    "adresse"
+   ],
+   "attendu": {
+    "libelle_contient": [
+     "hotel de ville",
+     "75004 paris"
+    ]
+   }
+  },
+  {
+   "description": "Point tour Eiffel -> adresse la plus proche, 75007",
+   "source": "ban",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.2945,
+    "lat": 48.8584
+   },
+   "predicat": "adresse_proche",
+   "couches": [
+    "adresse"
+   ],
+   "attendu": {
+    "libelle_contient": [
+     "75007 paris"
+    ]
+   }
+  },
+  {
+   "description": "Point en Mediterranee -> aucune adresse",
+   "source": "ban",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 5.0,
+    "lat": 42.0
+   },
+   "predicat": "adresse_proche",
+   "couches": [
+    "adresse"
+   ],
+   "attendu": null
+  },
+  {
+   "description": "Notre-Dame -> zone du secteur sauvegarde (PSMV du Marais), categorie U",
+   "source": "gpu-urbanisme",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "zone_urba",
+   "couches": [
+    "urbanisme"
+   ],
+   "attendu": {
+    "libelle": "US",
+    "code": "U"
+   },
+   "ecart": "l'ancien cas attendait UG (PLU bioclimatique) : le Geoportail de l'urbanisme ne rend plus au point que le PSMV du Marais (75056_PSMV_20131218_A)"
+  },
+  {
+   "description": "Bois de Vincennes -> zone N",
+   "source": "gpu-urbanisme",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.4347,
+    "lat": 48.8265
+   },
+   "predicat": "zone_urba",
+   "couches": [
+    "urbanisme"
+   ],
+   "attendu": {
+    "libelle": "N",
+    "code": "N"
+   }
+  },
+  {
+   "description": "Mediterranee -> aucune zone",
+   "source": "gpu-urbanisme",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 5.0,
+    "lat": 42.0
+   },
+   "predicat": "zone_urba",
+   "couches": [
+    "urbanisme"
+   ],
+   "attendu": null
+  },
+  {
+   "description": "Notre-Dame -> document d'urbanisme de Paris (PSMV)",
+   "source": "gpu-urbanisme",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "document_urbanisme",
+   "couches": [
+    "urbanisme"
+   ],
+   "attendu": {
+    "code": "75056_PSMV_20131218_A"
+   },
+   "ecart": "meme cause que la zone : l'ancien attendu etait le PLU 75056_PLU_20251219"
+  },
+  {
+   "description": "Bois de Vincennes -> PLU de Paris",
+   "source": "gpu-urbanisme",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.4347,
+    "lat": 48.8265
+   },
+   "predicat": "document_urbanisme",
+   "couches": [
+    "urbanisme"
+   ],
+   "attendu": {
+    "libelle_contient": [
+     "75056_reglement"
+    ],
+    "un_libelle_contient": [
+     "75056"
+    ]
+   },
+   "ecart": "le PLU de Paris a ete revise : 75056_PLU_20260616 au lieu de 75056_PLU_20251219"
+  },
+  {
+   "description": "Notre-Dame -> sismicite faible",
+   "source": "georisques",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "risque",
+   "couches": [
+    "risques"
+   ],
+   "attendu": {
+    "un_libelle_contient": [
+     "risque existant faible"
+    ],
+    "codes_inclus": [
+     "seisme"
+    ]
+   }
+  },
+  {
+   "description": "Avon-les-Roches -> retrait-gonflement des argiles important",
+   "source": "georisques",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 0.4583,
+    "lat": 47.15
+   },
+   "predicat": "risque",
+   "couches": [
+    "risques"
+   ],
+   "attendu": {
+    "codes_inclus": [
+     "retraitGonflementArgile"
+    ],
+    "un_libelle_contient": [
+     "important"
+    ]
+   }
+  },
+  {
+   "description": "Notre-Dame -> radon",
+   "source": "georisques",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "risque",
+   "couches": [
+    "risques"
+   ],
+   "attendu": {
+    "codes_inclus": [
+     "radon"
+    ]
+   }
+  },
+  {
+   "description": "Avon-les-Roches -> feu de foret",
+   "source": "georisques",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 0.4583,
+    "lat": 47.15
+   },
+   "predicat": "risque",
+   "couches": [
+    "risques"
+   ],
+   "attendu": {
+    "codes_inclus": [
+     "feuForet"
+    ]
+   }
+  },
+  {
+   "description": "Notre-Dame -> inondation",
+   "source": "georisques",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "risque",
+   "couches": [
+    "risques"
+   ],
+   "attendu": {
+    "codes_inclus": [
+     "inondation"
+    ]
+   }
+  },
+  {
+   "description": "Mediterranee -> aucun risque",
+   "source": "georisques",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 5.0,
+    "lat": 42.0
+   },
+   "predicat": "risque",
+   "couches": [
+    "risques"
+   ],
+   "attendu": null
+  },
+  {
+   "description": "Notre-Dame -> parcelle 75104000AE0003",
+   "source": "cadastre-parcelle",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "parcelle",
+   "couches": [
+    "cadastre"
+   ],
+   "attendu": {
+    "code": "75104000AE0003"
+   }
+  },
+  {
+   "description": "Mairie de Vincennes -> parcelle 940800000B0047",
+   "source": "cadastre-parcelle",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.4376,
+    "lat": 48.8478
+   },
+   "predicat": "parcelle",
+   "couches": [
+    "cadastre"
+   ],
+   "attendu": {
+    "code": "940800000B0047"
+   },
+   "ecart": "l'ancien cas attendait 940800000B0319 ; le PCI Express et l'API Carto cadastre rendent aujourd'hui 940800000B0047 au meme point"
+  },
+  {
+   "description": "Mediterranee -> aucune parcelle",
+   "source": "cadastre-parcelle",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 5.0,
+    "lat": 42.0
+   },
+   "predicat": "parcelle",
+   "couches": [
+    "cadastre"
+   ],
+   "attendu": null
+  },
+  {
+   "description": "Notre-Dame -> 34.83 m",
+   "source": "rge-alti",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "altitude",
+   "couches": [
+    "topo"
+   ],
+   "attendu": {
+    "libelle": "34.83"
+   }
+  },
+  {
+   "description": "Mont-Blanc -> 4761.4 m",
+   "source": "rge-alti",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 6.865,
+    "lat": 45.8326
+   },
+   "predicat": "altitude",
+   "couches": [
+    "topo"
+   ],
+   "attendu": {
+    "libelle": "4761.4"
+   }
+  },
+  {
+   "description": "Mediterranee -> pas d'altitude (no-data -99999)",
+   "source": "rge-alti",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 5.0,
+    "lat": 42.0
+   },
+   "predicat": "altitude",
+   "couches": [
+    "topo"
+   ],
+   "attendu": null
+  },
+  {
+   "description": "Mairie de Vincennes -> batiment residentiel collectif (BDNB, par l'adresse BAN)",
+   "source": "bdnb",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.4376,
+    "lat": 48.8478
+   },
+   "predicat": "batiment",
+   "couches": [
+    "bati"
+   ],
+   "attendu": {
+    "libelle": "Résidentiel collectif"
+   },
+   "ecart": "l'ancien Geomind interrogeait la BDNB par identifiant (ses cas attendaient null) ; decrire part du point, par l'adresse la plus proche"
+  },
+  {
+   "description": "Mairie de Vincennes -> classe DPE renseignee",
+   "source": "bdnb",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.4376,
+    "lat": 48.8478
+   },
+   "predicat": "classe_dpe",
+   "couches": [
+    "bati"
+   ],
+   "attendu": {
+    "au_moins": 1
+   }
+  },
+  {
+   "description": "Mediterranee -> aucun batiment",
+   "source": "bdnb",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 5.0,
+    "lat": 42.0
+   },
+   "predicat": "batiment",
+   "couches": [
+    "bati"
+   ],
+   "attendu": null
+  },
+  {
+   "description": "Notre-Dame -> au moins une vente d'appartement sur la section",
+   "source": "dvf",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "mutation_dvf",
+   "couches": [
+    "immobilier"
+   ],
+   "attendu": {
+    "un_libelle_contient": [
+     "appartement"
+    ]
+   }
+  },
+  {
+   "description": "Mairie de Vincennes -> au moins une vente d'appartement",
+   "source": "dvf",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.4376,
+    "lat": 48.8478
+   },
+   "predicat": "mutation_dvf",
+   "couches": [
+    "immobilier"
+   ],
+   "attendu": {
+    "un_libelle_contient": [
+     "appartement"
+    ]
+   }
+  },
+  {
+   "description": "Mediterranee -> aucune mutation",
+   "source": "dvf",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 5.0,
+    "lat": 42.0
+   },
+   "predicat": "mutation_dvf",
+   "couches": [
+    "immobilier"
+   ],
+   "attendu": null
+  },
+  {
+   "description": "Place de la Concorde -> troncon BD TOPO",
+   "source": "bd-topo-voirie",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.3211,
+    "lat": 48.8657
+   },
+   "predicat": "troncon_route",
+   "couches": [
+    "topo"
+   ],
+   "attendu": {
+    "un_libelle_contient": [
+     "concorde"
+    ]
+   }
+  },
+  {
+   "description": "Pres de la place de la Victoire (Bordeaux) -> troncons dans 30 m",
+   "source": "bd-topo-voirie",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": -0.5726,
+    "lat": 44.8338
+   },
+   "predicat": "troncon_route",
+   "couches": [
+    "topo"
+   ],
+   "attendu": {
+    "au_moins": 1
+   },
+   "ecart": "l'ancien cas attendait le cours Victor Hugo : dans 30 m, la BD TOPO ne porte que des troncons sans nom de la place"
+  },
+  {
+   "description": "Mediterranee -> aucun troncon",
+   "source": "bd-topo-voirie",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 5.0,
+    "lat": 42.0
+   },
+   "predicat": "troncon_route",
+   "couches": [
+    "topo"
+   ],
+   "attendu": null
+  },
+  {
+   "description": "Notre-Dame -> Ville de Paris, l'etablissement le plus proche",
+   "source": "sirene",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 2.3522,
+    "lat": 48.8566
+   },
+   "predicat": "etablissement",
+   "couches": [
+    "economie"
+   ],
+   "attendu": {
+    "libelle": "VILLE DE PARIS"
+   }
+  },
+  {
+   "description": "Mediterranee -> aucun etablissement",
+   "source": "sirene",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": 5.0,
+    "lat": 42.0
+   },
+   "predicat": "etablissement",
+   "couches": [
+    "economie"
+   ],
+   "attendu": null
+  },
+  {
+   "description": "Foret de Paimpont -> aucun etablissement a 100 m",
+   "source": "sirene",
+   "reseau": true,
+   "cible": {
+    "type": "point",
+    "lon": -2.16,
+    "lat": 48.02
+   },
+   "predicat": "etablissement",
+   "couches": [
+    "economie"
+   ],
+   "attendu": null
+  }
+ ]
+}

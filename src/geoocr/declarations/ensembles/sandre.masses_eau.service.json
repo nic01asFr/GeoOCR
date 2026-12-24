@@ -1,0 +1,102 @@
+{
+ "id": "sandre.masses_eau.service",
+ "titre": "Sandre : referentiel des masses d'eau DCE (etat des lieux 2019), service WFS",
+ "nature": "source",
+ "source": {
+  "producteur": "OFB / Sandre",
+  "acces": {
+   "type": "service",
+   "url": "https://services.sandre.eaufrance.fr/geo/sandre",
+   "cache": null,
+   "regles": [
+    "MapServer : CQL_FILTER ignore, filtre FES 2.0 (FILTER) ; sortie OUTPUTFORMAT=geojson (application/json refuse)",
+    "PROPERTYNAME n'empeche pas la geometrie : un objet se lit avec sa geometrie",
+    "couches sa:MasseDEau<Categorie>_VEDL2019 (Riviere, PlanDEau, Cotiere, Transition, Souterraine) ; cle CdEuMasseDEau"
+   ]
+  },
+  "licence": "Licence Ouverte 2.0",
+  "licence_releve": {
+   "relevee": false,
+   "preuve": null,
+   "lu_le": "2026-12-19",
+   "note": "referentiels du Sandre publies en Licence Ouverte (data.gouv.fr, sandre.eaufrance.fr) ; le service WFS ne la rappelle pas : a relever sur la fiche du jeu"
+  },
+  "rythme": "continu",
+  "detection": {
+   "type": "millesime",
+   "valeur": "service:2026-12"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "CdEuMasseDEau",
+  "espace": "sandre:masse_eau",
+  "pivots": [],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "NomMasseDEau",
+   "role": "principal"
+  }
+ ],
+ "classes": [
+  {
+   "classe": "masse_eau/{couche}",
+   "critere": "couche"
+  }
+ ],
+ "geometrie": {
+  "type": "selon_requete",
+  "acces": "direct"
+ },
+ "operations": [
+  "compter",
+  "echantillonner",
+  "resoudre"
+ ],
+ "interrogation": {
+  "protocole": "wfs",
+  "url": "https://services.sandre.eaufrance.fr/geo/sandre",
+  "debit_par_s": 2,
+  "delai_s": 60,
+  "parametres_communs": {
+   "OUTPUTFORMAT": "geojson",
+   "SRSNAME": "EPSG:4326"
+  },
+  "cles": [
+   {
+    "cle_service": "CdEuMasseDEau",
+    "notre_cle": "code europeen lu dans le texte (FRDG514)",
+    "operateurs": [
+     "="
+    ]
+   },
+   {
+    "cle_service": "NomMasseDEau",
+    "notre_cle": "nom qui suit le code",
+    "operateurs": [
+     "aucun : lu avec l'objet"
+    ]
+   }
+  ],
+  "requetes": {
+   "masse_par_code": {
+    "but": "une masse d'eau et sa geometrie par son code europeen",
+    "couche": "{couche}",
+    "parametres": {
+     "FILTER": "<Filter xmlns=\"http://www.opengis.net/fes/2.0\"><PropertyIsEqualTo><ValueReference>CdEuMasseDEau</ValueReference><Literal>{code}</Literal></PropertyIsEqualTo></Filter>"
+    },
+    "resultat": "liste",
+    "lit": {
+     "liste": "features",
+     "champs": {
+      "id": "properties.CdEuMasseDEau",
+      "nom": "properties.NomMasseDEau"
+     }
+    }
+   }
+  }
+ }
+}

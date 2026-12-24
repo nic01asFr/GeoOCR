@@ -1,0 +1,305 @@
+[
+ {
+  "id": "dans",
+  "famille": "topologique",
+  "signature": [
+   "objet",
+   "surface"
+  ],
+  "parametres": {},
+  "implementation": "within(a, buffer(b, tolerance))",
+  "expressions": [
+   "sur la commune de {X}",
+   "sur le territoire de {X}",
+   "au sein de {X}",
+   "à l'intérieur de {X}",
+   "dans le périmètre de {X}",
+   "dans le quartier de {X}",
+   "dans le secteur de {X}",
+   "sur le site de {X}",
+   "dans la commune de {X}"
+  ],
+  "incertitude_par_defaut": "faible"
+ },
+ {
+  "id": "traverse",
+  "famille": "topologique",
+  "signature": [
+   "ligne",
+   "objet"
+  ],
+  "parametres": {},
+  "implementation": "crosses(a, b)",
+  "expressions": [
+   "traverse {X}",
+   "traversant {X}",
+   "traversent {X}",
+   "franchit {X}",
+   "franchissant {X}",
+   "à la traversée de {X}",
+   "en traversée de {X}"
+  ],
+  "incertitude_par_defaut": "faible"
+ },
+ {
+  "id": "touche",
+  "famille": "topologique",
+  "signature": [
+   "objet",
+   "objet"
+  ],
+  "parametres": {},
+  "implementation": "touches(a, buffer(b, tolerance))",
+  "expressions": [
+   "limitrophe de {X}",
+   "limitrophes de {X}",
+   "en limite de {X}",
+   "en bordure de {X}",
+   "riverain de {X}",
+   "riverains de {X}",
+   "jouxte {X}",
+   "jouxtant {X}",
+   "attenant à {X}",
+   "contigu à {X}",
+   "adjacent à {X}"
+  ],
+  "incertitude_par_defaut": "faible"
+ },
+ {
+  "id": "a_cheval_sur",
+  "famille": "topologique",
+  "signature": [
+   "objet",
+   "surface"
+  ],
+  "parametres": {},
+  "implementation": "intersects(a, b) and not within(a, b)",
+  "expressions": [
+   "à cheval sur {X}"
+  ],
+  "incertitude_par_defaut": "faible"
+ },
+ {
+  "id": "proche_de",
+  "famille": "metrique",
+  "signature": [
+   "objet",
+   "objet"
+  ],
+  "parametres": {
+   "d_m": 500
+  },
+  "implementation": "distance(a, b) <= d",
+  "expressions": [
+   "à proximité de {X}",
+   "à proximité immédiate de {X}",
+   "près de {X}",
+   "aux abords de {X}",
+   "aux environs de {X}",
+   "non loin de {X}",
+   "dans le voisinage de {X}",
+   "à côté de {X}"
+  ],
+  "incertitude_par_defaut": "forte"
+ },
+ {
+  "id": "a_moins_de",
+  "famille": "metrique",
+  "signature": [
+   "objet",
+   "objet"
+  ],
+  "parametres": {},
+  "implementation": "distance(a, b) <= N",
+  "expressions": [
+   "à {N} m de {X}",
+   "à {N} km de {X}",
+   "à {N} mètres de {X}",
+   "à {N} kilomètres de {X}",
+   "à moins de {N} m de {X}",
+   "à moins de {N} km de {X}"
+  ],
+  "incertitude_par_defaut": "faible"
+ },
+ {
+  "id": "direction",
+  "famille": "directionnel",
+  "signature": [
+   "objet",
+   "objet"
+  ],
+  "parametres": {},
+  "implementation": "secteur angulaire de 90 degres centre sur la direction, depuis b",
+  "expressions": [
+   "au nord de {X}",
+   "au sud de {X}",
+   "à l'est de {X}",
+   "à l'ouest de {X}",
+   "au nord-est de {X}",
+   "au nord-ouest de {X}",
+   "au sud-est de {X}",
+   "au sud-ouest de {X}"
+  ],
+  "incertitude_par_defaut": "moyenne"
+ },
+ {
+  "id": "face_a",
+  "famille": "directionnel",
+  "signature": [
+   "objet",
+   "objet"
+  ],
+  "parametres": {},
+  "implementation": "projection orthogonale sur b",
+  "expressions": [
+   "face à {X}",
+   "en face de {X}",
+   "au droit de {X}"
+  ],
+  "incertitude_par_defaut": "moyenne"
+ },
+ {
+  "id": "relief",
+  "famille": "directionnel",
+  "signature": [
+   "objet",
+   "objet"
+  ],
+  "parametres": {},
+  "implementation": "position relative sur le MNT",
+  "expressions": [
+   "au pied de {X}",
+   "en contrebas de {X}",
+   "en surplomb de {X}",
+   "au sommet de {X}",
+   "en crête de {X}"
+  ],
+  "incertitude_par_defaut": "moyenne"
+ },
+ {
+  "id": "en_amont_de",
+  "famille": "reseau",
+  "signature": [
+   "objet",
+   "objet_sur_reseau_hydrographique"
+  ],
+  "parametres": {
+   "reseau": "ign.bdtopo.troncon_hydrographique"
+  },
+  "implementation": "parcours du reseau vers l'amont depuis la projection de b",
+  "expressions": [
+   "en amont de {X}",
+   "à l'amont de {X}"
+  ],
+  "incertitude_par_defaut": "moyenne"
+ },
+ {
+  "id": "en_aval_de",
+  "famille": "reseau",
+  "signature": [
+   "objet",
+   "objet_sur_reseau_hydrographique"
+  ],
+  "parametres": {
+   "reseau": "ign.bdtopo.troncon_hydrographique"
+  },
+  "implementation": "parcours du reseau vers l'aval depuis la projection de b",
+  "expressions": [
+   "en aval de {X}",
+   "à l'aval de {X}"
+  ],
+  "incertitude_par_defaut": "moyenne"
+ },
+ {
+  "id": "rive",
+  "famille": "reseau",
+  "signature": [
+   "objet",
+   "cours_d_eau"
+  ],
+  "parametres": {},
+  "implementation": "cote de b par rapport au sens d'ecoulement",
+  "expressions": [
+   "en rive droite de {X}",
+   "en rive gauche de {X}",
+   "sur les berges de {X}",
+   "sur la rive de {X}"
+  ],
+  "incertitude_par_defaut": "moyenne"
+ },
+ {
+  "id": "le_long_de",
+  "famille": "reseau",
+  "signature": [
+   "objet",
+   "ligne"
+  ],
+  "parametres": {
+   "d_m": 100
+  },
+  "implementation": "distance(a, b) <= d et recouvrement le long de b",
+  "expressions": [
+   "le long de {X}",
+   "longeant {X}",
+   "longe {X}",
+   "en bord de {X}",
+   "au bord de {X}",
+   "en bordure de la {X}"
+  ],
+  "incertitude_par_defaut": "moyenne"
+ },
+ {
+  "id": "au_pr",
+  "famille": "reseau",
+  "signature": [
+   "objet",
+   "route"
+  ],
+  "parametres": {
+   "referentiel": "ign.bdtopo.point_de_repere"
+  },
+  "implementation": "referencement lineaire PR + abscisse sur la route",
+  "expressions": [
+   "au PR {N}",
+   "PR {N}",
+   "du PR {N} au PR {N}",
+   "entre les PR {N} et {N}"
+  ],
+  "incertitude_par_defaut": "faible"
+ },
+ {
+  "id": "a_l_intersection_de",
+  "famille": "reseau",
+  "signature": [
+   "point",
+   "ligne",
+   "ligne"
+  ],
+  "parametres": {},
+  "implementation": "intersection(b1, b2)",
+  "expressions": [
+   "à l'intersection de {X}",
+   "au carrefour de {X}",
+   "à l'échangeur de {X}",
+   "au giratoire de {X}",
+   "au rond-point de {X}",
+   "au croisement de {X}"
+  ],
+  "incertitude_par_defaut": "faible"
+ },
+ {
+  "id": "entre",
+  "famille": "intervalle",
+  "signature": [
+   "objet",
+   "objet",
+   "objet"
+  ],
+  "parametres": {},
+  "implementation": "portion de reseau ou zone entre b1 et b2",
+  "expressions": [
+   "entre {X} et {Y}"
+  ],
+  "incertitude_par_defaut": "moyenne"
+ }
+]

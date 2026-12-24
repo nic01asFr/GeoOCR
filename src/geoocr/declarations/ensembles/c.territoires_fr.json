@@ -1,0 +1,39 @@
+{
+ "id": "c.territoires_fr",
+ "titre": "Lexique des territoires : pays, regions, departements, communes",
+ "nature": "composition",
+ "composition": {
+  "operateur": "unir",
+  "entrees": [
+   "c.communes_france",
+   "dinum.geoapi.departements",
+   "dinum.geoapi.regions"
+  ],
+  "parametres": {},
+  "regles": [
+   "pays",
+   "communes_ignorees_territoire"
+  ],
+  "registres": []
+ },
+ "identite": {
+  "cle": "forme,niveau,code",
+  "espace": "geomind:forme_de_territoire",
+  "pivots": [],
+  "validite": {}
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre",
+  "relier"
+ ],
+ "noms": [
+  {
+   "champ": "forme",
+   "role": "principal"
+  }
+ ]
+}

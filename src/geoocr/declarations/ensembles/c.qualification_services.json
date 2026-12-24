@@ -1,0 +1,605 @@
+{
+ "id": "c.qualification_services",
+ "titre": "Qualification des services interrogeables : chaque requete type posee a une question dont la reponse est connue",
+ "nature": "composition",
+ "composition": {
+  "operateur": "deriver",
+  "entrees": [
+   "ign.bdtopo.service",
+   "ban.service",
+   "dinum.geoapi.service",
+   "insee.sirene.service",
+   "sandre.bassins.service",
+   "transport.gtfs.service",
+   "inpn.patrinat.service",
+   "sandre.masses_eau.service"
+  ],
+  "parametres": {
+   "tests": [
+    {
+     "id": "inpn_natura2000_cote_bleue",
+     "service": "inpn.patrinat.service",
+     "requete": "zonage_par_code",
+     "params": {
+      "couche": "patrinat_sic:sic",
+      "code": "FR9301999"
+     },
+     "attendu": {
+      "total_min": 1,
+      "contient": "cote bleue"
+     },
+     "qualifie": "un code Natura 2000 lu dans un texte donne le zonage exact"
+    },
+    {
+     "id": "inpn_pnr_catalogue",
+     "service": "inpn.patrinat.service",
+     "requete": "catalogue_couche",
+     "params": {
+      "couche": "patrinat_pnr:pnr",
+      "n": 500
+     },
+     "attendu": {
+      "total_min": 50
+     },
+     "qualifie": "le catalogue d'une couche se lit en une requete sans geometrie"
+    },
+    {
+     "id": "ign_route_d7_par_departement",
+     "service": "ign.bdtopo.service",
+     "requete": "route_par_numero",
+     "params": {
+      "numero": "D7"
+     },
+     "attendu": {
+      "total_min": 50
+     },
+     "qualifie": "un numero de departementale existe dans la plupart des departements : la route se choisit par territoire"
+    },
+    {
+     "id": "ign_pr_a7",
+     "service": "ign.bdtopo.service",
+     "requete": "pr_par_route",
+     "params": {
+      "numero": "A7",
+      "n": 1000
+     },
+     "attendu": {
+      "total_min": 100
+     },
+     "qualifie": "PR d'une autoroute : departement, numero cumule, cotes D et G"
+    },
+    {
+     "id": "ign_tete_rade",
+     "service": "ign.bdtopo.service",
+     "requete": "compter_tete",
+     "params": {
+      "tete": "rade"
+     },
+     "attendu": {
+      "total_min": 1
+     },
+     "qualifie": "une tete absente du 13 se compte au national"
+    },
+    {
+     "id": "ign_tete_casse",
+     "service": "ign.bdtopo.service",
+     "requete": "compter_tete",
+     "params": {
+      "tete": "Rade"
+     },
+     "attendu": {
+      "compare_a": "ign_tete_rade"
+     },
+     "qualifie": "ILIKE ignore la casse"
+    },
+    {
+     "id": "ign_tete_accent",
+     "service": "ign.bdtopo.service",
+     "requete": "compter_tete",
+     "params": {
+      "tete": "vallée"
+     },
+     "attendu": {
+      "total_min": 1
+     },
+     "qualifie": "forme accentuee"
+    },
+    {
+     "id": "ign_tete_sans_accent",
+     "service": "ign.bdtopo.service",
+     "requete": "compter_tete",
+     "params": {
+      "tete": "vallee"
+     },
+     "attendu": {
+      "different_de": "ign_tete_accent"
+     },
+     "qualifie": "ILIKE ignore-t-il les accents ? (sinon notre cle nom_norm ne peut pas interroger directement)"
+    },
+    {
+     "id": "ign_echantillon_rade",
+     "service": "ign.bdtopo.service",
+     "requete": "echantillon_tete",
+     "params": {
+      "tete": "rade",
+      "n": 50
+     },
+     "attendu": {
+      "total_min": 1,
+      "contient": "rade de"
+     },
+     "qualifie": "classes et natures rendues"
+    },
+    {
+     "id": "ign_nom_arnavaux",
+     "service": "ign.bdtopo.service",
+     "requete": "resoudre_nom",
+     "params": {
+      "nom": "échangeur des Arnavaux"
+     },
+     "attendu": {
+      "total_min": 1
+     },
+     "qualifie": "objet du cas 36 retrouve par son nom exact"
+    },
+    {
+     "id": "ign_nom_arnavaux_bbox",
+     "service": "ign.bdtopo.service",
+     "requete": "resoudre_nom",
+     "params": {
+      "nom": "échangeur des Arnavaux",
+      "bbox": "5.30,43.25,5.45,43.40"
+     },
+     "attendu": {
+      "total_min": 1
+     },
+     "qualifie": "nom puis emprise filtree chez nous"
+    },
+    {
+     "id": "ign_nom_arnavaux_hors_emprise",
+     "service": "ign.bdtopo.service",
+     "requete": "resoudre_nom",
+     "params": {
+      "nom": "échangeur des Arnavaux",
+      "bbox": "2.20,48.80,2.50,48.95"
+     },
+     "attendu": {
+      "total_max": 0
+     },
+     "qualifie": "le filtre d'emprise ecarte bien"
+    },
+    {
+     "id": "ign_nom_emprise_serveur",
+     "service": "ign.bdtopo.service",
+     "requete": "resoudre_nom_emprise",
+     "params": {
+      "nom": "échangeur des Arnavaux",
+      "bbox": "5.30,43.25,5.45,43.40"
+     },
+     "attendu": {
+      "total_min": 1
+     },
+     "qualifie": "nom + emprise cote serveur"
+    },
+    {
+     "id": "ign_emprise_ordre_inverse",
+     "service": "ign.bdtopo.service",
+     "requete": "resoudre_nom_emprise",
+     "params": {
+      "nom": "échangeur des Arnavaux",
+      "bbox": "43.25,5.30,43.40,5.45"
+     },
+     "attendu": {
+      "total_max": 0
+     },
+     "qualifie": "piege : lat,lon au lieu de lon,lat rend 0 sans erreur"
+    },
+    {
+     "id": "ign_emprise_toulon",
+     "service": "ign.bdtopo.service",
+     "requete": "emprise_commune",
+     "params": {
+      "insee": "83137"
+     },
+     "attendu": {
+      "champ_egal": {
+       "id": "83137"
+      }
+     },
+     "qualifie": "emprise d'une ancre (Toulon)"
+    },
+    {
+     "id": "ign_geometrie_etang_de_berre",
+     "service": "ign.bdtopo.service",
+     "requete": "geometrie_objet",
+     "params": {
+      "couche": "plan_d_eau",
+      "cleabs": "PLANDEAU0000002000778898"
+     },
+     "attendu": {
+      "champ_egal": {
+       "id": "PLANDEAU0000002000778898"
+      }
+     },
+     "qualifie": "classe « Plan d'eau » -> couche plan_d_eau : la toponymie donne un point, la couche donne le polygone"
+    },
+    {
+     "id": "ign_geometrie_route_exception",
+     "service": "ign.bdtopo.service",
+     "requete": "geometrie_objet",
+     "params": {
+      "couche": "route_numerotee_ou_nommee",
+      "cleabs": "ROUTNOMM0000000297764779"
+     },
+     "attendu": {
+      "champ_egal": {
+       "id": "ROUTNOMM0000000297764779"
+      }
+     },
+     "qualifie": "exception : classe « Route » -> route_numerotee_ou_nommee"
+    },
+    {
+     "id": "ign_geometrie_commune_hors_13",
+     "service": "ign.bdtopo.service",
+     "requete": "geometrie_commune",
+     "params": {
+      "insee": "29019"
+     },
+     "attendu": {
+      "champ_egal": {
+       "id": "29019"
+      }
+     },
+     "qualifie": "polygone d'une commune hors du 13 (Brest), interroge a la demande"
+    },
+    {
+     "id": "ign_emprise_bouches_du_rhone",
+     "service": "ign.bdtopo.service",
+     "requete": "emprise_departement",
+     "params": {
+      "code": "13"
+     },
+     "attendu": {
+      "champ_egal": {
+       "id": "13"
+      }
+     },
+     "qualifie": "emprise du territoire d'un document (departement)"
+    },
+    {
+     "id": "ign_classe_emprise",
+     "service": "ign.bdtopo.service",
+     "requete": "objets_classe_emprise",
+     "params": {
+      "couche": "aerodrome",
+      "attribut": "nature",
+      "valeur": "Aérodrome",
+      "bbox": "5.10,43.35,5.35,43.50"
+     },
+     "attendu": {
+      "total_min": 1
+     },
+     "qualifie": "classe du registre -> couche et filtre (aerodrome de Marignane dans l'emprise)"
+    },
+    {
+     "id": "ign_rade_dans_toulon",
+     "service": "ign.bdtopo.service",
+     "requete": "chercher_classe_emprise",
+     "params": {
+      "tete": "rade",
+      "bbox": "5.879488,43.101047,5.987390,43.171676"
+     },
+     "attendu": {
+      "contient": "petite rade"
+     },
+     "qualifie": "composition rade + Toulon resolue par l'emprise de l'ancre (emprise mesuree par emprise_commune 83137)"
+    },
+    {
+     "id": "ign_type_voie_rue",
+     "service": "ign.bdtopo.service",
+     "requete": "compter_type_voie",
+     "params": {
+      "type_voie": "rue"
+     },
+     "attendu": {
+      "total_min": 100000
+     },
+     "qualifie": "type_voie en minuscules = notre tete de voie"
+    },
+    {
+     "id": "ign_type_voie_rue_minuscule",
+     "service": "ign.bdtopo.service",
+     "requete": "compter_type_voie",
+     "params": {
+      "type_voie": "Rue"
+     },
+     "attendu": {
+      "total_max": 0
+     },
+     "qualifie": "'=' respecte la casse"
+    },
+    {
+     "id": "ign_voie_einstein",
+     "service": "ign.bdtopo.service",
+     "requete": "resoudre_voie_commune",
+     "params": {
+      "mot_directeur": "Einstein",
+      "insee": "13001"
+     },
+     "attendu": {
+      "contient": "albert einstein"
+     },
+     "qualifie": "cas 48 : mot directeur + commune"
+    },
+    {
+     "id": "ign_equipement_arnavaux",
+     "service": "ign.bdtopo.service",
+     "requete": "resoudre_equipement",
+     "params": {
+      "nom": "%Arnavaux%"
+     },
+     "attendu": {
+      "total_min": 1,
+      "contient": "arnavaux"
+     },
+     "qualifie": "l'echangeur est-il un equipement de transport nomme ?"
+    },
+    {
+     "id": "ban_voie_einstein_cp",
+     "service": "ban.service",
+     "requete": "resoudre_voie",
+     "params": {
+      "nom": "rue Albert Einstein",
+      "code_postal": "13290"
+     },
+     "attendu": {
+      "champ_egal": {
+       "insee": "13001"
+      }
+     },
+     "qualifie": "le code postal leve l'homonymie (cas 48)"
+    },
+    {
+     "id": "ban_voie_fleming_marseille",
+     "service": "ban.service",
+     "requete": "resoudre_voie",
+     "params": {
+      "nom": "avenue Alexandre Fleming Marseille"
+     },
+     "attendu": {
+      "contient": "fleming"
+     },
+     "qualifie": "cas 44 : arrondissement rendu (citycode 132xx)"
+    },
+    {
+     "id": "ban_lieu_rade_toulon",
+     "service": "ban.service",
+     "requete": "resoudre_lieu",
+     "params": {
+      "nom": "rade de Toulon"
+     },
+     "attendu": {
+      "contient": "rade",
+      "echec_attendu": true
+     },
+     "qualifie": "limite : recherche approchee, rend la Rode (score 0,31)"
+    },
+    {
+     "id": "geo_epci_nantes",
+     "service": "dinum.geoapi.service",
+     "requete": "resoudre_epci",
+     "params": {
+      "nom": "Nantes Métropole"
+     },
+     "attendu": {
+      "champ_egal": {
+       "id": "244400404"
+      }
+     },
+     "qualifie": "cas 57 : EPCI postpose"
+    },
+    {
+     "id": "geo_epci_chateauroux",
+     "service": "dinum.geoapi.service",
+     "requete": "resoudre_epci",
+     "params": {
+      "nom": "Châteauroux Métropole"
+     },
+     "attendu": {
+      "contient": "chateauroux"
+     },
+     "qualifie": "cas 56"
+    },
+    {
+     "id": "geo_commune_saint_esteve",
+     "service": "dinum.geoapi.service",
+     "requete": "resoudre_commune",
+     "params": {
+      "nom": "Saint-Estève"
+     },
+     "attendu": {
+      "total_min": 1
+     },
+     "qualifie": "homonymes rendus avec leur departement"
+    },
+    {
+     "id": "geo_commune_marseille_epci",
+     "service": "dinum.geoapi.service",
+     "requete": "epci_de_commune",
+     "params": {
+      "insee": "13055"
+     },
+     "attendu": {
+      "champ_egal": {
+       "epci": "200054807"
+      }
+     },
+     "qualifie": "lien de structure commune -> Metropole Aix-Marseille-Provence"
+    },
+    {
+     "id": "sirene_direction_territoriale",
+     "service": "insee.sirene.service",
+     "requete": "compter_tete_organisme",
+     "params": {
+      "tete": "direction territoriale"
+     },
+     "attendu": {
+      "total_min": 1
+     },
+     "qualifie": "tete d'organisme comptee"
+    },
+    {
+     "id": "sirene_agence_eau_rmc",
+     "service": "insee.sirene.service",
+     "requete": "resoudre_organisme",
+     "params": {
+      "nom": "agence de l'eau Rhône Méditerranée Corse"
+     },
+     "attendu": {
+      "contient": "agence de l eau"
+     },
+     "qualifie": "Rhone-Mediterranee : nom d'usage d'un bassin porte par un organisme"
+    },
+    {
+     "id": "sirene_filtre_service_public_strict",
+     "service": "insee.sirene.service",
+     "requete": "resoudre_organisme",
+     "params": {
+      "nom": "sylvain",
+      "service_public": "true"
+     },
+     "attendu": {
+      "premier_commence_par": {
+       "nature": [
+        "4",
+        "7"
+       ]
+      },
+      "echec_attendu": true
+     },
+     "qualifie": "limite : est_service_public n'est pas strict (« sylvain » rend des entreprises individuelles 2110, 6540) : lire nature_juridique"
+    },
+    {
+     "id": "sirene_dirm",
+     "service": "insee.sirene.service",
+     "requete": "resoudre_organisme",
+     "params": {
+      "nom": "direction interregionale de la mer Méditerranée"
+     },
+     "attendu": {
+      "total_min": 1
+     },
+     "qualifie": "DIRM Mediterranee (frequent dans le corpus)"
+    },
+    {
+     "id": "transport_arrets_timone",
+     "service": "transport.gtfs.service",
+     "requete": "arrets_emprise",
+     "params": {
+      "lat_min": 43.285,
+      "lat_max": 43.295,
+      "lon_min": 5.395,
+      "lon_max": 5.41
+     },
+     "attendu": {
+      "contient": "timone"
+     },
+     "qualifie": "arrets du metro de Marseille dans une emprise (motif « les stations ... la Timone »)"
+    },
+    {
+     "id": "sandre_bassins",
+     "service": "sandre.bassins.service",
+     "requete": "lister_bassins",
+     "params": {},
+     "attendu": {
+      "total_min": 10,
+      "contient": "rhone"
+     },
+     "qualifie": "liste courte des bassins"
+    },
+    {
+     "id": "sandre_filtre_cql",
+     "service": "sandre.bassins.service",
+     "requete": "resoudre_bassin",
+     "params": {
+      "nom": "Rhône"
+     },
+     "attendu": {
+      "total_max": 1,
+      "echec_attendu": true
+     },
+     "qualifie": "limite : le filtre CQL est ignore (14 bassins rendus)"
+    },
+    {
+     "id": "sandre_nom_usage_loire_bretagne",
+     "service": "sandre.bassins.service",
+     "requete": "lister_bassins",
+     "params": {},
+     "attendu": {
+      "contient": "loire bretagne",
+      "echec_attendu": true
+     },
+     "qualifie": "limite : le nom d'usage n'est pas un nom DCE"
+    },
+    {
+     "id": "ign_rade_toulon_nom",
+     "service": "ign.bdtopo.service",
+     "requete": "resoudre_nom",
+     "params": {
+      "nom": "rade de Toulon"
+     },
+     "attendu": {
+      "total_min": 1,
+      "echec_attendu": true
+     },
+     "qualifie": "limite : la rade de Toulon est « petite rade » / « grande rade » (composition + ancre)"
+    },
+    {
+     "id": "ign_rade_hyeres_nom",
+     "service": "ign.bdtopo.service",
+     "requete": "resoudre_nom",
+     "params": {
+      "nom": "rade d'Hyères"
+     },
+     "attendu": {
+      "total_min": 1
+     },
+     "qualifie": "cas 59 : nom present tel quel"
+    },
+    {
+     "id": "sandre_masse_eau_frdg514",
+     "service": "sandre.masses_eau.service",
+     "requete": "masse_par_code",
+     "params": {
+      "couche": "sa:MasseDEauSouterraine_VEDL2019",
+      "code": "FRDG514"
+     },
+     "attendu": {
+      "total_min": 1,
+      "contient": "region de toulon"
+     },
+     "qualifie": "un code europeen de masse d'eau lu dans un texte donne la masse d'eau exacte (filtre FES)"
+    }
+   ]
+  },
+  "regles": [],
+  "registres": []
+ },
+ "identite": {
+  "cle": "test",
+  "espace": "geomind:test_de_service"
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "decrire"
+ ],
+ "noms": [
+  {
+   "champ": "test",
+   "role": "principal"
+  }
+ ]
+}

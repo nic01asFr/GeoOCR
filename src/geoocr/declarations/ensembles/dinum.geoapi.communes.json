@@ -1,0 +1,42 @@
+{
+ "id": "dinum.geoapi.communes",
+ "titre": "API Decoupage administratif : communes et populations",
+ "nature": "source",
+ "source": {
+  "producteur": "DINUM / INSEE",
+  "acces": {
+   "type": "fichier",
+   "url": "https://geo.api.gouv.fr/communes",
+   "cache": "sources/geo_communes.json",
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "rythme": "annuel",
+  "detection": {
+   "type": "empreinte"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "code",
+  "espace": "insee:commune",
+  "pivots": [],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "nom",
+   "role": "principal"
+  }
+ ],
+ "classes": [],
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre",
+  "relier"
+ ]
+}

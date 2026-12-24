@@ -1,0 +1,152 @@
+{
+ "id": "dinum.geoapi.service",
+ "titre": "API Decoupage administratif (geo.api.gouv.fr) : communes, EPCI, departements, regions",
+ "nature": "source",
+ "source": {
+  "producteur": "DINUM / INSEE",
+  "acces": {
+   "type": "service",
+   "url": "https://geo.api.gouv.fr",
+   "cache": null,
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "licence_releve": {
+   "relevee": false,
+   "preuve": null,
+   "lu_le": null,
+   "note": "la page de l'API dit « toutes les donnees utilisees sont sous licences Open Data » (DINUM, INSEE, OpenStreetMap) ; licence de chaque donnee non etablie"
+  },
+  "rythme": "continu",
+  "detection": {
+   "type": "millesime",
+   "valeur": "service:2026-12"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "code",
+  "espace": "insee:commune",
+  "pivots": [],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "nom",
+   "role": "principal"
+  }
+ ],
+ "classes": [],
+ "geometrie": {
+  "type": "selon_requete",
+  "acces": "direct"
+ },
+ "operations": [
+  "compter",
+  "echantillonner",
+  "resoudre"
+ ],
+ "interrogation": {
+  "protocole": "rest",
+  "url": "https://geo.api.gouv.fr",
+  "debit_par_s": 10,
+  "delai_s": 30,
+  "cles": [
+   {
+    "cle_service": "nom",
+    "notre_cle": "nom",
+    "operateurs": [
+     "recherche approchee (_score)"
+    ]
+   },
+   {
+    "cle_service": "code",
+    "notre_cle": "identifiant.insee:commune / insee:siren (EPCI)",
+    "operateurs": [
+     "="
+    ]
+   },
+   {
+    "cle_service": "codeDepartement, codeRegion, codePostal",
+    "notre_cle": "territoire",
+    "operateurs": [
+     "="
+    ]
+   },
+   {
+    "cle_service": "codeEpci (commune)",
+    "notre_cle": "lien de structure commune -> EPCI"
+   }
+  ],
+  "requetes": {
+   "resoudre_commune": {
+    "but": "commune par son nom",
+    "chemin": "/communes",
+    "parametres": {
+     "nom": "{nom}",
+     "codeDepartement": "?{dep}",
+     "fields": "nom,code,codeDepartement,codeEpci,population",
+     "boost": "population",
+     "limit": "5"
+    },
+    "resultat": "liste",
+    "lit": {
+     "liste": "",
+     "champs": {
+      "nom": "nom",
+      "id": "code",
+      "dep": "codeDepartement",
+      "epci": "codeEpci",
+      "population": "population",
+      "score": "_score"
+     }
+    }
+   },
+   "resoudre_epci": {
+    "but": "EPCI par son nom (Nantes Metropole)",
+    "chemin": "/epcis",
+    "parametres": {
+     "nom": "{nom}",
+     "fields": "nom,code,codesDepartements,population",
+     "limit": "5"
+    },
+    "resultat": "liste",
+    "lit": {
+     "liste": "",
+     "champs": {
+      "nom": "nom",
+      "id": "code",
+      "deps": "codesDepartements",
+      "score": "_score"
+     }
+    }
+   },
+   "epci_de_commune": {
+    "but": "lien de structure : l'EPCI d'une commune",
+    "chemin": "/communes/{insee}",
+    "parametres": {
+     "fields": "nom,code,codeEpci,epci"
+    },
+    "resultat": "liste",
+    "lit": {
+     "liste": "",
+     "champs": {
+      "nom": "nom",
+      "id": "code",
+      "epci": "codeEpci",
+      "epci_nom": "epci.nom"
+     }
+    }
+   }
+  }
+ },
+ "tables": {
+  ".cles": {
+   "cle": "cle_service",
+   "role": "attribut",
+   "de": "geomind:service",
+   "espace": "geomind:cle_de_service"
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geoocr:contrat:parcours/0.1",
+  "title": "parcours 0.1 : le plan d'un document lu dans l'enchainement de ses motifs",
+  "description": "Suite des segments d'un document, chacun avec la fonction que l'enchainement des motifs reconnus lui donne (presentation du territoire, diagnostic, references, annexes...), dans l'ordre du document.",
+  "type": "object",
+  "required": ["contrat", "document", "segments"],
+  "properties": {
+    "contrat": {"const": "parcours/0.1"},
+    "document": {"type": "string", "description": "uri du document"},
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fonction", "passages"],
+        "properties": {
+          "fonction": {"type": "string"},
+          "passages": {"type": "integer", "minimum": 1, "description": "nombre de passages du segment"},
+          "page_debut": {"type": ["integer", "null"], "minimum": 1},
+          "page_fin": {"type": ["integer", "null"], "minimum": 1}
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "moteur": {"type": "string"},
+        "version": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

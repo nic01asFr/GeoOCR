@@ -1,0 +1,26 @@
+{
+ "id": "c.vecteurs",
+ "titre": "Vecteurs des textes de description des noeuds du graphe, dans UN espace vectoriel (fournisseur, modele, dimension) : jamais de melange d'espaces ; une requete est vectorisee par le modele de l'espace",
+ "nature": "savoir",
+ "savoir": {
+  "tables": [
+   ""
+  ],
+  "produit_par": "chaine de lecture d'un espace (ecrire_espace.py)",
+  "publication": "geomind_pilote.py publier, lance dans l'espace (GEOMIND_ESPACE)",
+  "regles": [
+   "fournisseurs_semantiques"
+  ]
+ },
+ "identite": {
+  "cle": "espace,cle",
+  "espace": "geomind:noeud"
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "chercher"
+ ]
+}

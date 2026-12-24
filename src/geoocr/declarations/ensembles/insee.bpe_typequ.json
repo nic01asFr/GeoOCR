@@ -1,0 +1,42 @@
+{
+ "id": "insee.bpe_typequ",
+ "titre": "BPE : nomenclature des types d'equipements 2025",
+ "nature": "source",
+ "source": {
+  "producteur": "INSEE",
+  "acces": {
+   "type": "fichier",
+   "url": "https://www.insee.fr/fr/metadonnees/source/fichier/TYPEQU_2025.csv",
+   "cache": "sources/bpe25_typequ.csv",
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "rythme": "annuel",
+  "detection": {
+   "type": "millesime",
+   "valeur": "2025"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "TYPEQU",
+  "espace": "insee:typequ",
+  "pivots": [],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "LIB",
+   "role": "principal"
+  }
+ ],
+ "classes": [],
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre"
+ ]
+}

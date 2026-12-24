@@ -1,0 +1,187 @@
+{
+ "paquets": {
+  "noyau": {
+   "titre": "Referentiels compiles : gazetteer national, communes et territoires, grammaire des noms, services locaux",
+   "version": "0.1.0",
+   "requiert": [],
+   "ensembles": [
+    "ban.service",
+    "c.anti_lexique_prenoms",
+    "c.classes",
+    "c.communes_france",
+    "c.gazetteer",
+    "c.grammaire_noms",
+    "c.territoires_fr",
+    "dinum.geoapi.departements",
+    "dinum.geoapi.regions",
+    "dinum.geoapi.service",
+    "ign.bdtopo.service",
+    "inpn.patrinat.service",
+    "insee.sirene.service",
+    "sandre.masses_eau.service",
+    "transport.gtfs.service"
+   ],
+   "fichiers": [
+    "cache/departements/*/epci.parquet",
+    "cache/departements/*/acquis.json",
+    "sources/profil_bdtopo_*.json"
+   ],
+   "services_locaux": true,
+   "licences_admises": {
+    "transport.gtfs.service": "index de description du service (requetes, parametres, champs lus) : aucune donnee GTFS ; les reseaux, sous leur licence propre, sont dans le paquet transport"
+   }
+  },
+  "savoirs": {
+   "titre": "Savoirs de lecture appris d'un corpus : cles de lecture, grammaire interrogee, mots courants, predicats",
+   "version": "0.2.0",
+   "requiert": [
+    "noyau"
+   ],
+   "ensembles": [
+    "c.cles_de_lecture",
+    "c.grammaire_interrogee",
+    "c.lecture",
+    "c.predicats_textuels",
+    "c.territoire_documents"
+   ],
+   "manifestes_seuls": {
+    "c.patrons": "entree de c.convergence_relue ; ses donnees ne sont lues que si convergence.appuis_de_classe est actif (inactif depuis le 2026-12-18) ; 1,38 million de ses lignes viennent de moins de 5 documents"
+   },
+   "fichiers": [],
+   "colonnes_retirees": {
+    "c.grammaire_interrogee": {
+     "colonnes": [
+      "sirene_exemples",
+      "bdtopo_classes"
+     ],
+     "pourquoi": "sirene_exemples : noms d'etablissements SIRENE donnes en exemple, dont des entrepreneurs individuels ; bdtopo_classes : diagnostic des classes BD TOPO, en JSON long ; aucune n'est lue par la lecture"
+    }
+   },
+   "textes_admis": {
+    "c.lecture.mots_courants.parquet:forme": "1 nom d'organisme public (institut national superieur de formation et de recherche pour l'education des jeunes handicapes...), pas un extrait"
+   },
+   "licences_admises": {
+    "c.cles_de_lecture": "savoir agrege sur le corpus : comptes, formes et tetes vues dans au moins 5 documents distincts, sans identifiant de document ni passage (regle publication_savoirs) ; publie sous la licence de la decision",
+    "c.grammaire_interrogee": "savoir agrege sur le corpus : comptes, formes et tetes vues dans au moins 5 documents distincts, sans identifiant de document ni passage (regle publication_savoirs) ; publie sous la licence de la decision",
+    "c.lecture": "savoir agrege sur le corpus : comptes, formes et tetes vues dans au moins 5 documents distincts, sans identifiant de document ni passage (regle publication_savoirs) ; publie sous la licence de la decision",
+    "c.patrons": "savoir agrege sur le corpus : comptes, formes et tetes vues dans au moins 5 documents distincts, sans identifiant de document ni passage (regle publication_savoirs) ; publie sous la licence de la decision",
+    "c.predicats_textuels": "savoir agrege sur le corpus : comptes, formes et tetes vues dans au moins 5 documents distincts, sans identifiant de document ni passage (regle publication_savoirs) ; publie sous la licence de la decision",
+    "c.territoire_documents": "savoir agrege sur le corpus : comptes, formes et tetes vues dans au moins 5 documents distincts, sans identifiant de document ni passage (regle publication_savoirs) ; publie sous la licence de la decision"
+   },
+   "savoirs": true,
+   "decision_publication": {
+    "le": "2026-12-21",
+    "par": "responsable du corpus d'apprentissage",
+    "licence": "Licence Ouverte 2.0",
+    "portee": "savoirs agreges de ce paquet, sous la regle publication_savoirs",
+    "corpus": "documents publics consultables sur https://doc.cerema.fr, etat de decembre 2026"
+   }
+  },
+  "routes": {
+   "titre": "Routes numerotees et points de repere deja acquis (BD TOPO), cache prealable",
+   "version": "0.1.0",
+   "requiert": [
+    "noyau"
+   ],
+   "ensembles": [],
+   "fichiers": [
+    "cache/routes/**/*"
+   ],
+   "licence": {
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "IGN",
+    "source": "https://data.geopf.fr/wfs/ows"
+   }
+  },
+  "transport": {
+   "titre": "Reseaux de transport en commun deja acquis (GTFS reduits : lignes, arrets), cache prealable",
+   "version": "0.1.0",
+   "requiert": [
+    "noyau"
+   ],
+   "ensembles": [],
+   "fichiers": [
+    "cache/transport/jeux.json",
+    "cache/transport/epci_des_communes.json",
+    "cache/transport/reseaux/*.json"
+   ],
+   "licence": {
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "transport.data.gouv.fr / geo.api.gouv.fr",
+    "source": "https://transport.data.gouv.fr/api"
+   },
+   "licence_par_fichier": {
+    "motif": "cache/transport/reseaux/*.json",
+    "champ": "licence",
+    "acceptees": {
+     "lov2": "Licence Ouverte 2.0",
+     "fr-lo": "Licence Ouverte 2.0",
+     "odc-odbl": "ODbL 1.0"
+    }
+   }
+  },
+  "zonages": {
+   "titre": "Zonages naturels deja acquis (INPN : catalogue par code, contours), cache prealable",
+   "version": "0.1.0",
+   "requiert": [
+    "noyau"
+   ],
+   "ensembles": [],
+   "fichiers": [
+    "cache/zonages/**/*"
+   ],
+   "licence": {
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "PatriNat (OFB, MNHN)",
+    "source": "https://inpn.mnhn.fr"
+   }
+  },
+  "traces": {
+   "titre": "Traces BD TOPO deja acquis (lignes et surfaces des rues, cours d'eau, zones lus), cache prealable",
+   "version": "0.1.0",
+   "requiert": [
+    "noyau"
+   ],
+   "ensembles": [],
+   "fichiers": [
+    "cache/traces/traces.jsonl"
+   ],
+   "licence": {
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "IGN (BD TOPO)",
+    "source": "https://data.geopf.fr/wfs/ows"
+   }
+  },
+  "eau": {
+   "titre": "Masses d'eau deja acquises (Sandre), cache prealable",
+   "version": "0.1.0",
+   "requiert": [
+    "noyau"
+   ],
+   "ensembles": [],
+   "fichiers": [
+    "cache/masses_eau/**/*"
+   ],
+   "licence": {
+    "licence": "Licence Ouverte 2.0",
+    "producteur": "Sandre (OFB)",
+    "source": "https://www.sandre.eaufrance.fr"
+   }
+  }
+ },
+ "publication_savoirs": {
+  "documents_min": 5,
+  "colonnes_de_compte": [
+   "documents",
+   "livrables_corpus",
+   "livrables"
+  ],
+  "colonnes_interdites": "^(livrable|livrable_id|document|document_id|doc_id|passage|passage_id|chunk|chunk_id|uri|url|titre)$",
+  "texte_max": 120,
+  "note": "texte_max : une valeur de texte plus longue que cela peut etre un passage ou un titre de document ; la regle refuse le paquet plutot que de juger le texte"
+ },
+ "exclus": {
+  "motif": "(^|[/._])dvf([/._]|$)",
+  "raison": "DVF : diffusion des donnees de valeurs foncieres encadree"
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "id": "ban.service",
+ "titre": "Base Adresse Nationale interrogee par le service de geocodage de la Geoplateforme (adresses, voies, lieux-dits, points d'interet)",
+ "nature": "source",
+ "source": {
+  "producteur": "IGN / DINUM",
+  "acces": {
+   "type": "service",
+   "url": "https://data.geopf.fr/geocodage",
+   "cache": null,
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "licence_releve": {
+   "relevee": true,
+   "preuve": "https://www.data.gouv.fr/api/1/datasets/5530fbacc751df5ff937dddb/",
+   "lu_le": "2026-10-18",
+   "note": "licence de la BAN (index address) ; l'index poi vient de la BD TOPO, meme licence"
+  },
+  "rythme": "continu",
+  "detection": {
+   "type": "millesime",
+   "valeur": "service:2026-12"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "id",
+  "espace": "ban:voie",
+  "pivots": [
+   {
+    "espace": "insee:commune",
+    "champ": "citycode"
+   }
+  ],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "name",
+   "role": "principal"
+  }
+ ],
+ "classes": [],
+ "geometrie": {
+  "type": "selon_requete",
+  "acces": "direct"
+ },
+ "operations": [
+  "compter",
+  "echantillonner",
+  "resoudre"
+ ],
+ "interrogation": {
+  "protocole": "rest",
+  "url": "https://data.geopf.fr/geocodage",
+  "debit_par_s": 10,
+  "delai_s": 30,
+  "page_max": 50,
+  "cles": [
+   {
+    "cle_service": "q",
+    "notre_cle": "nom",
+    "operateurs": [
+     "recherche approchee (score)"
+    ],
+    "lecture": "texte libre ; rend toujours quelque chose (rade de Toulon -> la Rode, score 0,31) : seuiller le score et comparer le nom"
+   },
+   {
+    "cle_service": "type",
+    "notre_cle": "classe",
+    "operateurs": [
+     "="
+    ],
+    "valeurs": [
+     "housenumber",
+     "street",
+     "locality",
+     "municipality"
+    ]
+   },
+   {
+    "cle_service": "index",
+    "notre_cle": "referentiel",
+    "operateurs": [
+     "="
+    ],
+    "valeurs": [
+     "address",
+     "poi",
+     "parcel"
+    ]
+   },
+   {
+    "cle_service": "citycode",
+    "notre_cle": "territoire.insee:commune",
+    "operateurs": [
+     "="
+    ]
+   },
+   {
+    "cle_service": "postcode",
+    "notre_cle": "territoire.code_postal",
+    "operateurs": [
+     "="
+    ]
+   },
+   {
+    "cle_service": "id / banId",
+    "notre_cle": "identifiant.ban:voie / ban:adresse"
+   },
+   {
+    "cle_service": "extrafields.cleabs (index poi)",
+    "notre_cle": "identifiant.ign:cleabs"
+   }
+  ],
+  "requetes": {
+   "resoudre_voie": {
+    "but": "voie par son nom dans une commune ou un code postal",
+    "chemin": "/search",
+    "parametres": {
+     "q": "{nom}",
+     "index": "address",
+     "type": "street",
+     "citycode": "?{insee}",
+     "postcode": "?{code_postal}",
+     "limit": "5"
+    },
+    "resultat": "liste",
+    "lit": {
+     "liste": "features",
+     "champs": {
+      "nom": "properties.name",
+      "id": "properties.id",
+      "insee": "properties.citycode",
+      "code_postal": "properties.postcode",
+      "score": "properties.score"
+     }
+    }
+   },
+   "resoudre_lieu": {
+    "but": "point d'interet ou lieu nomme (index poi, alimente par la BD TOPO)",
+    "chemin": "/search",
+    "parametres": {
+     "q": "{nom}",
+     "index": "poi",
+     "citycode": "?{insee}",
+     "limit": "5"
+    },
+    "resultat": "liste",
+    "lit": {
+     "liste": "features",
+     "champs": {
+      "nom": "properties.toponym",
+      "id": "properties.extrafields.cleabs",
+      "classe": "properties.category",
+      "insee": "properties.citycode",
+      "score": "properties.score",
+      "lon": "geometry.coordinates.0",
+      "lat": "geometry.coordinates.1"
+     }
+    }
+   }
+  }
+ },
+ "tables": {
+  ".cles": {
+   "cle": "cle_service",
+   "role": "attribut",
+   "de": "geomind:service",
+   "espace": "geomind:cle_de_service"
+  }
+ }
+}

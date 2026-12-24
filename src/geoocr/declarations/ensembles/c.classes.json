@@ -1,0 +1,63 @@
+{
+ "id": "c.classes",
+ "titre": "Graphe de classes : presets OSM, natures BD TOPO, types d'equipements BPE",
+ "nature": "composition",
+ "composition": {
+  "operateur": "projeter",
+  "entrees": [
+   "osm.id_presets",
+   "ign.bdtopo.valeurs_nature",
+   "insee.bpe_typequ"
+  ],
+  "parametres": {
+   "cible": "graphe_de_classes"
+  },
+  "regles": [
+   "classes_exclues"
+  ],
+  "registres": []
+ },
+ "identite": {
+  "cle": "noeud",
+  "espace": "geomind:classe",
+  "pivots": [],
+  "validite": {}
+ },
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre"
+ ],
+ "noms": [
+  {
+   "champ": "libelle",
+   "role": "principal"
+  }
+ ],
+ "tables": {
+  ".aretes": {
+   "cle": "a,b,relation",
+   "role": "arete",
+   "source": {
+    "espace": "geomind:classe",
+    "champ": "a"
+   },
+   "cible": {
+    "espace": "geomind:classe",
+    "champ": "b"
+   },
+   "predicat": "champ:relation"
+  },
+  ".formes": {
+   "cle": "forme,noeud,referentiel",
+   "role": "alias",
+   "forme": "forme",
+   "de": {
+    "espace": "geomind:classe",
+    "champ": "noeud"
+   }
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "insee.cog.mouvements",
+ "titre": "COG : historique des mouvements de communes depuis 1943",
+ "nature": "source",
+ "source": {
+  "producteur": "INSEE",
+  "acces": {
+   "type": "fichier",
+   "url": "https://www.insee.fr/fr/statistiques/fichier/8377162/v_mvt_commune_2025.csv",
+   "cache": "sources/cog_mouvements_2025.csv",
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "rythme": "annuel",
+  "detection": {
+   "type": "millesime",
+   "valeur": "2025"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "MOD,DATE_EFF,TYPECOM_AV,COM_AV,TYPECOM_AP,COM_AP",
+  "espace": "insee:commune",
+  "pivots": [
+   {
+    "espace": "insee:commune",
+    "champ": "COM_AP"
+   }
+  ],
+  "validite": {
+   "debut": null,
+   "fin": "DATE_EFF"
+  }
+ },
+ "noms": [
+  {
+   "champ": "LIBELLE_AV",
+   "role": "ancien"
+  }
+ ],
+ "classes": [],
+ "geometrie": {
+  "type": "aucune",
+  "acces": "aucune"
+ },
+ "operations": [
+  "resoudre",
+  "relier"
+ ]
+}

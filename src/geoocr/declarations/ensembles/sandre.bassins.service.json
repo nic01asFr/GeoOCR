@@ -1,0 +1,122 @@
+{
+ "id": "sandre.bassins.service",
+ "titre": "Sandre : bassins et sous-bassins DCE (service WFS)",
+ "nature": "source",
+ "source": {
+  "producteur": "OFB / Sandre",
+  "acces": {
+   "type": "service",
+   "url": "https://services.sandre.eaufrance.fr/geo/sandre",
+   "cache": null,
+   "regles": []
+  },
+  "licence": "Licence Ouverte 2.0",
+  "licence_releve": {
+   "relevee": false,
+   "preuve": null,
+   "lu_le": null,
+   "note": "licence des referentiels Sandre a relever sur le catalogue du Sandre"
+  },
+  "rythme": "continu",
+  "detection": {
+   "type": "millesime",
+   "valeur": "service:2026-12"
+  },
+  "precision_m": null,
+  "acces_direct": true
+ },
+ "identite": {
+  "cle": "CdBassinDCE",
+  "espace": "sandre:bassin",
+  "pivots": [],
+  "validite": {}
+ },
+ "noms": [
+  {
+   "champ": "NomBassinDCE",
+   "role": "principal"
+  }
+ ],
+ "classes": [],
+ "geometrie": {
+  "type": "selon_requete",
+  "acces": "direct"
+ },
+ "operations": [
+  "compter",
+  "echantillonner",
+  "resoudre"
+ ],
+ "interrogation": {
+  "protocole": "wfs",
+  "url": "https://services.sandre.eaufrance.fr/geo/sandre",
+  "debit_par_s": 2,
+  "delai_s": 120,
+  "parametres_communs": {
+   "OUTPUTFORMAT": "geojson"
+  },
+  "cles": [
+   {
+    "cle_service": "NomBassinDCE / NomSsBassinDCEAdmin",
+    "notre_cle": "nom",
+    "operateurs": [
+     "aucun : CQL_FILTER ignore, lister et filtrer chez nous"
+    ],
+    "lecture": "noms DCE longs (« La Loire, les cours d'eau cotiers vendeens et bretons ») ; les noms d'usage (Loire-Bretagne) sont ceux des agences de l'eau (SIRENE)"
+   },
+   {
+    "cle_service": "CdBassinDCE / CdEuSsBassinDCEAdmin",
+    "notre_cle": "identifiant.sandre:bassin",
+    "operateurs": [
+     "="
+    ]
+   },
+   {
+    "cle_service": "NomDistrict",
+    "notre_cle": "nom (forme courte : RHONE, LOIRE)"
+   }
+  ],
+  "requetes": {
+   "lister_bassins": {
+    "but": "les bassins DCE (liste courte)",
+    "couche": "sa:BassinDCE",
+    "parametres": {
+     "PROPERTYNAME": "CdBassinDCE,NomBassinDCE,NomDistrict"
+    },
+    "resultat": "liste",
+    "lit": {
+     "liste": "features",
+     "champs": {
+      "id": "properties.CdBassinDCE",
+      "nom": "properties.NomBassinDCE",
+      "district": "properties.NomDistrict"
+     }
+    }
+   },
+   "resoudre_bassin": {
+    "but": "bassin par son nom (filtre a qualifier)",
+    "couche": "sa:BassinDCE",
+    "parametres": {
+     "PROPERTYNAME": "CdBassinDCE,NomBassinDCE,NomDistrict",
+     "CQL_FILTER": "NomBassinDCE LIKE '%{nom}%'"
+    },
+    "resultat": "liste",
+    "lit": {
+     "liste": "features",
+     "champs": {
+      "id": "properties.CdBassinDCE",
+      "nom": "properties.NomBassinDCE"
+     }
+    }
+   }
+  }
+ },
+ "tables": {
+  ".cles": {
+   "cle": "cle_service",
+   "role": "attribut",
+   "de": "geomind:service",
+   "espace": "geomind:cle_de_service"
+  }
+ }
+}
